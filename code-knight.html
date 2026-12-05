@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>อัศวินนักเขียนโค้ด</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3e6;--card:#fffaf1;--ink:#2a1a20;--mute:#6d5a5f;--gold:#b87a00;--red:#b3262f;--line:#e3d2b8;--ed:#1a0f16;--edink:#f6ead8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170b14;--card:#241320;--ink:#f6ead8;--mute:#b9a3a8;--gold:#ffc94a;--red:#ff5d6a;--line:#432636}}
+:root[data-theme="dark"]{--bg:#170b14;--card:#241320;--ink:#f6ead8;--mute:#b9a3a8;--gold:#ffc94a;--red:#ff5d6a;--line:#432636}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Kanit,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+h1{font-size:24px;margin:4px 0 8px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border:3px solid #000;border-radius:12px;background:#2a1020}
+#log{background:#120810;color:#f6ead8;border-radius:10px;padding:8px 12px;margin:8px 0;height:92px;overflow:auto;font-size:15px}
+#log p{margin:0}#log .p{color:#ffc94a}#log .b{color:#ff7a85}#log .x{color:#ffa34a}#log .say{color:#8fd16e}#log .win{color:#6ee09a;font-weight:600}#log .lose{color:#ff5d6a;font-weight:600}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button,.btn{font:600 15px Kanit,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--gold);border-radius:12px;padding:6px 12px;cursor:pointer}
+.tabs button{flex:1}.tabs button[aria-selected=true],.btn.pri{background:var(--gold);color:#2a1a20}
+.tabs button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.panel h2{font-size:19px;margin:0 0 4px}.mute{color:var(--mute);font-size:14px}
+textarea{width:100%;box-sizing:border-box;height:190px;background:var(--ed);color:var(--edink);border:2px solid var(--line);border-radius:10px;padding:10px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:2}
+.sym{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sym button{font:600 17px ui-monospace,Menlo,monospace;min-width:40px;padding:4px 8px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+pre{background:var(--ed);color:var(--edink);border-radius:10px;padding:10px;overflow:auto;margin:8px 0;font:15px/1.5 ui-monospace,Menlo,monospace}
+.q{border-left:4px solid var(--gold);padding:2px 10px;margin:8px 0}.q b{color:var(--gold)}
+.dots{display:flex;gap:6px;margin:8px 0}.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--gold)}
+.err{color:var(--red);font-weight:600;margin-top:8px}
+</style></head><body><main>
+<h1>⚔️ อัศวินนักเขียนโค้ด</h1>
+<canvas id="cv" width="520" height="240"></canvas>
+<div id="log" aria-live="polite"><p>กดแท็บ "บทเรียน" เพื่อเริ่ม ผู้ที่เรียนครบแล้วจึงจะลงสนามได้</p></div>
+<div class="tabs" role="tablist"><button role="tab" id="t0" aria-selected="true">📖 บทเรียน</button><button role="tab" id="t1" aria-selected="false" disabled>⚔️ สู้บอส 🔒</button><button role="tab" id="t2" aria-selected="false" disabled>🛠 นักพัฒนา 🔒</button></div>
+<div class="panel" id="pl"></div>
+<div class="panel" id="pe" hidden>
+<h2 id="eh"></h2><p class="mute" id="ed"></p>
+<textarea id="code" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="ช่องเขียนโค้ด"></textarea>
+<div class="sym" id="sym"></div>
+<div class="row"><button class="btn pri" id="run">▶ รันโค้ด</button><button class="btn" id="rst">ล้างโค้ด</button></div>
+<div class="err" id="err" role="alert"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const PAL={Y:'#f2b632',S:'#f7d9b8',E:'#c9651b',G:'#4a4e57',W:'#f4efe6',R:'#7d1f2e',B:'#ffc94a',K:'#2b2226',D:'#25222b',C:'#c8323e',N:'#4f8a3a',H:'#6b4423',T:'#c9a46a',P:'#5a3d2b',M:'#b5473d'};
+const DON=["....YYYYYY....","...YYYYYYYY...","..YYYYYYYYYY..","..YYSSSSSSYY..","..YSSSSSSSSY..","..YSEESSEESY..","..YSSSSSSSSY..","...YSSSSSSY...","..CGGWWRWWGG..",".CCGGWRRWBGG..",".CCGGWWRWWGGG.",".CCGGWWRWWGGG.",".CCKKKKKKKKGG.","..CDDDDDDDDD..","..CDDDDDDDDD..","...DDD..DDD...","...DDD..DDD...","...DDD..DDD...","..KKKK..KKKK.."];
+const SAN=["....NNNNNN....","...NNNNNNNN...","..NNNNNNNNNN..","..HHSSSSSSHH..","..HSEESSEESH..","..HSSSSSSSSH..","...SSSMMSSS...","...TTTTTTTT...","..TTTTTTTTTT..","..TTTTBBTTTT..","..TTTTTTTTTT..","...PP....PP...","...PP....PP..."];
+function spr(c,m,x,y,s){m.forEach((r,j)=>[...r].forEach((h,i)=>{if(h!='.'){c.fillStyle=PAL[h];c.fillRect(Math.round(x+i*s),Math.round(y+j*s),s,s)}}))}
+const cv=$('cv'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+let V={ph:700,pmax:700,pm:100,pmmax:100,bh:1500,bmax:1500},A={lunge:-9e9,boss:-9e9,hit:-9e9,bhit:-9e9,fl:[]};
+function bar(x,y,w,v,m,col,l){g.fillStyle='#000';g.fillRect(x-2,y-2,w+4,12);g.fillStyle='#3a2a30';g.fillRect(x,y,w,8);g.fillStyle=col;g.fillRect(x,y,w*Math.max(0,v)/Math.max(1,m),8);g.fillStyle='#f6ead8';g.font='12px monospace';g.fillText(l,x,y-5)}
+function draw(){
+  const n=performance.now();
+  const gr=g.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#2a1020');gr.addColorStop(1,'#6a2030');g.fillStyle=gr;g.fillRect(0,0,520,240);
+  g.fillStyle='#1a0c14';g.fillRect(0,200,520,40);
+  const bs=(n-A.bhit<300)?Math.sin(n/25)*4:0,wx=440,sp=(n-A.boss<500)?n/60:n/700;
+  g.fillStyle='#8a6a5a';g.beginPath();g.moveTo(wx-22+bs,200);g.lineTo(wx+22+bs,200);g.lineTo(wx+12+bs,110);g.lineTo(wx-12+bs,110);g.fill();
+  g.strokeStyle='#d8c0a0';g.lineWidth=7;
+  for(let k=0;k<4;k++){const a=sp+k*Math.PI/2;g.beginPath();g.moveTo(wx+bs,105);g.lineTo(wx+bs+Math.cos(a)*70,105+Math.sin(a)*70);g.stroke()}
+  const p=(n-A.lunge)/600,l=p>=0&&p<1?Math.sin(p*Math.PI):0,dx=70+l*230;
+  spr(g,SAN,20,200-13*4,4);
+  g.save();g.translate(dx+60,148);g.rotate(-0.4+l*1.9);g.fillStyle='#8c8f98';g.fillRect(0,-96,16,100);g.fillStyle='#5a5d66';g.fillRect(5,-96,4,100);g.fillStyle='#3a2a2a';g.fillRect(-4,4,24,6);g.restore();
+  g.globalAlpha=(n-A.hit<350&&Math.floor(n/60)%2)?.35:1;spr(g,DON,dx,200-19*5,5);g.globalAlpha=1;
+  if(n-A.hit<350){g.fillStyle='rgba(255,60,60,.25)';g.fillRect(0,0,520,240)}
+  bar(10,18,150,V.ph,V.pmax,'#e24a5a','HP '+V.ph);bar(10,44,150,V.pm,V.pmmax,'#4a8ae2','MANA '+V.pm);
+  bar(360,18,150,V.bh,V.bmax,'#e2a24a','BOSS HP '+V.bh);
+  A.fl=A.fl.filter(f=>n-f.t<900);g.font='bold 24px monospace';
+  for(const f of A.fl){g.fillStyle=f.c;g.fillText(f.s,f.x,f.y-(n-f.t)/12)}
+  requestAnimationFrame(draw)}
+draw();
+/* ---------- engine ---------- */
+function guard(src){let o='',last=0,m;const re=/\bwhile\s*\(/g;
+  while((m=re.exec(src))){const s=re.lastIndex;let d=1,j=s;while(j<src.length&&d){const c=src[j++];if(c=='(')d++;else if(c==')')d--}
+    o+=src.slice(last,s)+'__g()&&('+src.slice(s,j-1)+'))';last=j;re.lastIndex=j}
+  return o+src.slice(last)}
+function execute(code,mode){
+  const S={ph:700,pmax:700,pm:100,pmmax:100,patk:300,bh:1500,bmax:1500,batk:150,s1d:800,s1c:50,s2d:800,s2c:50};
+  const ev=[];let over=false,acts=0,steps=0;
+  const snap=(k,m,d)=>ev.push({k,m,d,ph:S.ph,pmax:S.pmax,pm:S.pm,pmmax:S.pmmax,bh:S.bh,bmax:S.bmax});
+  const chk=()=>{if(S.bh<=0){over=true;snap('win','🏆 บอสล้มแล้ว! คุณชนะ!')}else if(S.ph<=0){over=true;snap('lose','💀 ตัวละครของคุณล้มแล้ว...')}};
+  const turn=f=>{if(over)return;if(++acts>60)throw new Error('ใช้เกิน 60 เทิร์น ตรวจดูว่าโค้ดวนไม่จบหรือเปล่า');f();chk();
+    if(!over){S.ph=Math.max(0,S.ph-S.batk);snap('b','บอสโจมตีกลับ -'+S.batk,S.batk);chk()}};
+  const cast=n=>turn(()=>{const d=n==1?S.s1d:S.s2d,c=n==1?S.s1c:S.s2c;
+    if(S.pm<c)snap('x','สกิล '+n+': มานาไม่พอ! เสียเทิร์นเปล่า');else{S.pm-=c;S.bh=Math.max(0,S.bh-d);snap('p','สกิล '+n+' ใส่บอส -'+d,d)}});
+  const attack=()=>turn(()=>{S.bh=Math.max(0,S.bh-S.patk);snap('p','โจมตีธรรมดา -'+S.patk,S.patk)});
+  const s1=()=>cast(1),s2=()=>cast(2);
+  const def=(o,k,get,set)=>Object.defineProperty(o,k,{get,set:mode=='dev'?set:undefined,enumerable:true});
+  const player={},boss={};
+  def(player,'hp',()=>S.ph,v=>{S.ph=v;S.pmax=Math.max(S.pmax,v)});def(player,'mana',()=>S.pm,v=>{S.pm=v;S.pmmax=Math.max(S.pmmax,v)});def(player,'atk',()=>S.patk,v=>S.patk=v);
+  def(boss,'hp',()=>S.bh,v=>{S.bh=v;S.bmax=Math.max(S.bmax,v)});def(boss,'atk',()=>S.batk,v=>S.batk=v);
+  def(s1,'damage',()=>S.s1d,v=>S.s1d=v);def(s1,'cost',()=>S.s1c,v=>S.s1c=v);def(s2,'damage',()=>S.s2d,v=>S.s2d=v);def(s2,'cost',()=>S.s2c,v=>S.s2c=v);
+  const say=x=>snap('say','💬 '+x);
+  snap('init','เริ่มการต่อสู้!');
+  let err='';
+  try{new Function('player','boss','attack','skill1','skill2','say','__g','"use strict";\n'+guard(code))(player,boss,attack,s1,s2,say,()=>{if(++steps>5000)throw new Error('วนซ้ำนานเกินไป (while ไม่จบ)');return true})}
+  catch(e){err=/only a getter/.test(e.message)?'โหมดสู้บอสห้ามแก้ค่า ถ้าอยากแก้ค่า ให้ไปโหมดนักพัฒนา':(e.name=='SyntaxError'?'โค้ดเขียนผิดรูปแบบ: ':e.name=='ReferenceError'?'ไม่รู้จักชื่อนี้: ':'')+e.message}
+  if(!over&&!err){acts?snap('x','โค้ดจบแล้ว แต่ยังไม่มีผู้ชนะ (บอสเหลือ '+S.bh+' HP)'):snap('x','โค้ดยังไม่ได้สั่งอะไรเลย ลองเขียน attack();')}
+  return{ev,err}}
+/* ---------- playback ---------- */
+let playing=false,timer=0;
+function play(ev){const log=$('log');log.innerHTML='';playing=true;$('run').disabled=true;let i=0;
+  (function step(){if(i>=ev.length){playing=false;$('run').disabled=false;return}
+    const e=ev[i++],n=performance.now();V=e;
+    if(e.k=='p'){A.lunge=n;setTimeout(()=>{A.bhit=performance.now();A.fl.push({x:400,y:100,s:'-'+e.d,c:'#ffc94a',t:performance.now()})},230)}
+    if(e.k=='b'){A.boss=n;A.hit=n+200;setTimeout(()=>{A.hit=performance.now();A.fl.push({x:90,y:120,s:'-'+e.d,c:'#ff6a75',t:performance.now()})},200)}
+    const p=document.createElement('p');p.className=e.k;p.textContent=e.m;log.appendChild(p);log.scrollTop=1e5;
+    timer=setTimeout(step,e.k=='say'?450:e.k=='init'?300:800)})()}
+/* ---------- tutorial ---------- */
+const LES=[
+{t:'1) ตัวแปร: ชื่อที่เก็บค่า',q:['ดอน','ข้าคือ HP 700! ข้าไม่อาจล้ม!'],b:'ในเกม ตัวเลขทุกตัวมี "ชื่อ" เก็บอยู่ เช่น <b>boss.hp</b> คือเลือดบอส <b>player.hp</b> คือเลือดเรา <b>player.mana</b> คือมานา คำสั่ง <b>say( )</b> ใช้พูดค่านั้นออกมา',c:'say(boss.hp);\nsay(player.hp);\nsay(player.mana);',m:'fight'},
+{t:'2) คำสั่งโจมตี',q:['ซานโช่','ท่านขอรับ สั่งทีละคำสั่ง จบด้วย ; เสมอนะขอรับ'],b:'<b>attack();</b> คือโจมตีบอส 1 ครั้ง (ดาเมจ 300) หลังเราโจมตี บอสจะโจมตีกลับ 150 หนึ่งคำสั่งคือหนึ่งเทิร์น ปิดท้ายด้วย <b>;</b>',c:'attack();\nattack();',m:'fight'},
+{t:'3) สกิลกับมานา',q:['ดอน','ดาบแห่งความฝันอันเป็นไปไม่ได้ จงลั่น!'],b:'<b>skill1();</b> และ <b>skill2();</b> ดาเมจ 800 ใช้มานา 50 เรามีมานา 100 ใช้ได้สองครั้ง ถ้ามานาไม่พอ เทิร์นนั้นจะเสียเปล่า',c:'skill1();\nskill2();',m:'fight'},
+{t:'4) if คือ "ถ้า"',q:['ซานโช่','ท่านต้องเช็กก่อนว่ามานาพอ ไม่งั้นเสียเทิร์นนะขอรับ'],b:'<b>if (เงื่อนไข) { คำสั่ง }</b> แปลว่า ถ้าเงื่อนไขจริง ก็ทำคำสั่งในวงเล็บปีกกา เช่น ถ้ามานา 50 ขึ้นไป ใช้สกิล',c:'if (player.mana >= 50) {\n  skill1();\n}',m:'fight'},
+{t:'5) เปรียบเทียบ และ else',q:['ดอน','ถ้าบอสเลือดมากก็ใช้สกิล ถ้าไม่ ก็ฟันธรรมดา!'],b:'เครื่องหมาย: <b>&gt;</b> มากกว่า, <b>&lt;</b> น้อยกว่า, <b>&gt;=</b> มากกว่าหรือเท่ากับ, <b>===</b> เท่ากัน <b>else</b> คือ "ไม่งั้น"',c:'if (boss.hp > 800) {\n  skill1();\n} else {\n  attack();\n}',m:'fight'},
+{t:'6) while คือ "ทำซ้ำจนกว่า"',q:['ซานโช่','ถ้าเลือดบอสยังมากกว่า 0 ก็ตีต่อไปขอรับ'],b:'<b>while (เงื่อนไข) { ... }</b> ทำซ้ำตราบใดที่เงื่อนไขยังจริง เช่น ถ้า <b>boss.hp &gt; 0</b> คือบอสยังไม่ตาย ก็โจมตีต่อ',c:'while (boss.hp > 0) {\n  attack();\n}',m:'fight'},
+{t:'7) และ / หรือ',q:['ดอน','ข้าจะสู้จนกว่าบอสล้ม หรือข้าล้ม!'],b:'<b>&amp;&amp;</b> แปลว่า "และ" (ต้องจริงทั้งคู่) <b>||</b> แปลว่า "หรือ" ตัวอย่างนี้ วนซ้ำตราบที่บอสยังอยู่ และเรายังไม่ตาย ใช้สกิลเมื่อมานาพอ ไม่งั้นโจมตีธรรมดา',c:'while (boss.hp > 0 && player.hp > 0) {\n  if (player.mana >= skill1.cost) {\n    skill1();\n  } else {\n    attack();\n  }\n}',m:'fight'},
+{t:'8) โหมดนักพัฒนา: ตั้งค่าเอง',q:['ซานโช่','ท่านเป็นผู้สร้างโลกใบนี้เลยนะขอรับ'],b:'เครื่องหมาย <b>=</b> คือ "ตั้งค่า" ในโหมดนักพัฒนา ท่านตั้งเลือดบอส ดาเมจ สกิล และเขียนเงื่อนไขเองได้ทั้งหมด ลองรันดู',c:'boss.hp = 3000;\nboss.atk = 60;\nskill1.damage = 500;\nwhile (boss.hp > 0 && player.hp > 0) {\n  if (player.mana >= skill1.cost) {\n    skill1();\n  } else {\n    attack();\n  }\n}',m:'dev'}];
+let li=0,maxLi=0,unlocked=false,tab=0;const saved={1:'// เขียนโค้ดสู้บอสที่นี่\n',2:'// โหมดนักพัฒนา: ตั้งค่าเองได้ทั้งหมด\n'};
+function lesson(){const L=LES[li];
+  $('pl').innerHTML=`<div class="dots">${LES.map((_,i)=>`<i class="${i<=li?'on':''}"></i>`).join('')}</div><h2>${L.t}</h2><div class="q"><b>${L.q[0]}:</b> ${L.q[1]}</div><p>${L.b}</p><pre>${L.c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>
+  <div class="row"><button class="btn pri" id="try">▶ ลองรันตัวอย่างนี้</button><button class="btn" id="pv" ${li?'':'disabled'}>◀ ก่อนหน้า</button><button class="btn" id="nx">${li==LES.length-1?'เรียนจบ ✔':'ถัดไป ▶'}</button></div>`;
+  $('try').onclick=()=>{if(playing)return;const r=execute(L.c,L.m);if(r.err)$('log').textContent=r.err;else play(r.ev)};
+  $('pv').onclick=()=>{li--;lesson()};
+  $('nx').onclick=()=>{if(li<LES.length-1){li++;maxLi=Math.max(maxLi,li);lesson()}else unlock()}}
+function unlock(){unlocked=true;$('t1').disabled=$('t2').disabled=false;$('t1').textContent='⚔️ สู้บอส';$('t2').textContent='🛠 นักพัฒนา';
+  $('log').innerHTML='<p class="win">ดอน: เจ้าผ่านการฝึกแล้ว! ลงสนามเถิด</p><p class="say">ซานโช่: เลือกโหมดด้านบนได้เลยขอรับ</p>';setTab(1)}
+function setTab(n){if(n&&!unlocked)return;tab=n;[0,1,2].forEach(i=>$('t'+i).setAttribute('aria-selected',i==n));
+  if(n)saved[tab==1?2:1]=saved[tab==1?2:1];
+  $('pl').hidden=n!=0;$('pe').hidden=n==0;
+  if(n==0)lesson();else{$('eh').textContent=n==1?'⚔️ โหมดสู้บอส':'🛠 โหมดนักพัฒนา';
+    $('ed').innerHTML=n==1?'<b>ภารกิจ:</b> เขียนโค้ดเอาชนะบอส (HP 1500, ดาเมจ 150) ตัวเรา HP 700 ดาเมจ 300 มานา 100 สกิล 1 และ 2 ดาเมจ 800 ใช้มานา 50 ห้ามแก้ค่า':'ตั้งค่าเองได้ทุกอย่าง เช่น <code>boss.hp = 3000;</code> <code>player.hp = 700;</code> <code>skill1.damage = 500;</code> แล้วเขียน if / while ให้ชนะ';
+    $('code').value=saved[n];$('err').textContent=''}}
+$('t0').onclick=()=>setTab(0);$('t1').onclick=()=>{if(tab)saved[tab]=$('code').value;setTab(1)};$('t2').onclick=()=>{if(tab)saved[tab]=$('code').value;setTab(2)};
+$('t0').addEventListener('click',()=>{if(tab)saved[tab]=$('code').value},true);
+$('run').onclick=()=>{if(playing)return;saved[tab]=$('code').value;const r=execute($('code').value,tab==2?'dev':'fight');$('err').textContent=r.err?'⚠️ '+r.err:'';
+  if(r.err){const e=r.ev.filter(x=>x.k!='init');if(!e.length){return}}play(r.ev)};
+$('rst').onclick=()=>{$('code').value=saved[tab]=tab==1?'// เขียนโค้ดสู้บอสที่นี่\n':'// โหมดนักพัฒนา: ตั้งค่าเองได้ทั้งหมด\n'};
+const ta=$('code');
+['(',')','{','}',';','.','=','>','<','!','&&','||','===','>=','<=','⏎'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-label','ใส่ '+s);
+  b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const t=s=='⏎'?'\n  ':s,a=ta.selectionStart,z=ta.selectionEnd;ta.setRangeText(t,a,z,'end');ta.focus()};$('sym').appendChild(b)});
+ta.addEventListener('keydown',e=>{if(e.key=='Tab'){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end')}});
+lesson();
+</script></body></html>

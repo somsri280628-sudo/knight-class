@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ห้องเรียนอัศวินสร้างเกม</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c20;--bg2:#1a1230;--card:#221640;--line:#3d2c68;--ink:#f4ecff;--mute:#bcaedb;--accent:#ff4d6d;--gold:#ffc857;--teal:#4fe3b0;--san:#6ab7ff;--btn-ink:#1a1230;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f0e2;--bg2:#efe4cc;--card:#fffaf0;--line:#d6c6a2;--ink:#2a1a3d;--mute:#65537f;--accent:#c4203f;--gold:#9a6a00;--teal:#0b7d5a;--san:#1f5fae;--btn-ink:#fffaf0;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f7f0e2;--bg2:#efe4cc;--card:#fffaf0;--line:#d6c6a2;--ink:#2a1a3d;--mute:#65537f;--accent:#c4203f;--gold:#9a6a00;--teal:#0b7d5a;--san:#1f5fae;--btn-ink:#fffaf0;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;font-size:16px;line-height:1.75;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:Kanit,"Noto Sans Thai",sans-serif;line-height:1.25;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,5vw,38px);margin-bottom:8px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--san)}
+.wrap{max-width:980px;margin-inline:auto}
+.lv{font-family:"Press Start 2P",monospace;font-size:10px;letter-spacing:1px;color:var(--gold);margin-bottom:10px;line-height:1.8}
+.mute{color:var(--mute)}
+.sm{font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:16px}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font:600 14px Kanit,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none;border-color:var(--gold)}
+section{padding-block:56px 8px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding-block:36px 16px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,7.5vw,58px);margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:600 16px Kanit,sans-serif;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;background:var(--gold);color:var(--btn-ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stagebox{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#1a0f33}
+.stagebox canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:16/9}
+.quote{margin-top:10px;font:600 17px Kanit,sans-serif;color:var(--gold);min-height:3.2em}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3{display:flex;align-items:center;gap:8px}
+.tag{font:700 12px Kanit,sans-serif;padding:2px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--mute)}
+.say{border-left:4px solid var(--gold);padding:10px 14px;background:var(--bg2);border-radius:0 12px 12px 0;margin:16px 0}
+.say.s{border-color:var(--san)}
+.say b{font-family:Kanit,sans-serif}
+.say.d b{color:var(--gold)}
+.say.s b{color:var(--san)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0;font:600 14px Kanit,sans-serif}
+.flow span{padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.flow .me{border-color:var(--accent);color:var(--accent)}
+.flow i{color:var(--mute);font-style:normal}
+pre{background:#0d0818;color:#e9ddff;padding:14px;border-radius:10px;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;position:relative}
+.pbox{position:relative;margin:10px 0}
+.pbox pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:70px}
+.cp{position:absolute;top:8px;right:8px;font:600 12px Kanit,sans-serif;padding:4px 10px;border-radius:8px;border:1px solid #6b5a95;background:#241a3d;color:#f4ecff;cursor:pointer;min-height:28px}
+.calc{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:12px}
+@media(max-width:620px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font:600 14px Kanit,sans-serif}
+.calc output{float:right;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.bars{margin-top:12px}
+.bar{height:16px;border-radius:8px;background:var(--bg2);overflow:hidden;margin:6px 0 2px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.bar.ok i{background:var(--teal)}
+.verdict{font:600 17px Kanit,sans-serif;margin-top:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font:600 17px Kanit,sans-serif}
+.q{margin:14px 0}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;cursor:pointer}
+.q button.ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 18%,var(--bg2))}
+.q button.no{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg2))}
+.fb{min-height:1.6em;font-size:15px;color:var(--mute)}
+dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 16px;margin:0}
+dt{font:600 15px Kanit,sans-serif;color:var(--gold)}
+dd{margin:0;font-size:15px}
+@media(max-width:520px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+.check{list-style:none;padding:0;margin:12px 0}
+.check li{margin:6px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border-radius:10px;background:var(--bg2)}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--teal);flex:none}
+.prog{height:10px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px;min-height:44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--btn-ink);display:grid;place-items:center;font:700 18px Kanit,sans-serif}
+.steps h3{font-size:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none}
+.links a:hover{border-color:var(--san)}
+svg.fig{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+svg.fig text{font-family:Kanit,sans-serif;fill:var(--ink)}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+figure{margin:16px 0}
+.thumbs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.th{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;cursor:pointer;color:var(--ink);font:inherit}
+.th canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:16/9}
+.th div{padding:12px 14px}
+.th b{font:600 17px Kanit,sans-serif;display:block}
+.th:hover{border-color:var(--gold)}
+.th:focus-visible{outline:3px solid var(--gold)}
+.cta{display:inline-flex;margin-top:8px;font:600 14px Kanit,sans-serif;color:var(--gold)}
+footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+/* theater */
+#th{position:fixed;inset:0;z-index:100;background:rgba(8,4,16,.92);display:none;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));overflow-y:auto;color:#f4ecff}
+#th.on{display:block}
+#th .in{max-width:900px;margin:0 auto}
+#th .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#th h3{color:#ffc857;font-size:18px}
+#th .x{background:#2a1d4a;color:#f4ecff;border:1px solid #5b4890;border-radius:10px;padding:8px 14px;font:600 15px Kanit,sans-serif;cursor:pointer;min-height:40px}
+#th canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:16/9;border:3px solid #3d2c68;border-radius:12px;background:#1a0f33}
+#bub{margin-top:10px;background:#221640;border:2px solid #ffc857;border-radius:14px;padding:12px 16px;min-height:112px}
+#bub.S{border-color:#6ab7ff}
+#bub b{font:700 16px Kanit,sans-serif;color:#ffc857}
+#bub.S b{color:#6ab7ff}
+#bub p{margin:4px 0 0;font-size:18px;line-height:1.65}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctl button{background:#ffc857;color:#1a1230;border:0;border-radius:10px;padding:9px 16px;font:600 16px Kanit,sans-serif;cursor:pointer;min-height:42px}
+.ctl button.g{background:#2a1d4a;color:#f4ecff;border:1px solid #5b4890}
+.dots{display:flex;gap:5px;flex:1;min-width:120px;justify-content:flex-end;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:#3d2c68;cursor:pointer}
+.dots i.on{background:#ffc857}
+.dots i.cur{outline:2px solid #fff}
+.q button.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--bg2))}.q button:disabled{cursor:default}.q button.no:disabled,.q button.ok:disabled{opacity:1}.wy{margin:-2px 0 10px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 8px 8px 0;font-size:15px}.btn:disabled{opacity:.45;cursor:not-allowed}.exq{font:600 19px Kanit,sans-serif;margin:8px 0 12px}.exp{display:flex;justify-content:space-between;font:600 14px Kanit,sans-serif;color:var(--mute);margin-bottom:6px}.exres{font:700 clamp(30px,7vw,46px) Kanit,sans-serif}.exres.p{color:var(--teal)}.exres.f{color:var(--accent)}.exbtn{margin-top:12px}.exm{margin:12px 0;padding-left:20px}#ck .sub{color:var(--mute);margin:0 0 8px;font-size:14px}#ck .g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#ck .b{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;overflow-x:auto}#ck .b h2{font-size:16px;margin:0 0 4px;color:var(--accent)}#ck .wide{grid-column:1/-1}#ck table{border-collapse:collapse;width:100%;font-size:14px}#ck td,#ck th{border-bottom:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:top}#ck th{color:var(--mute);font-weight:400;font-size:12px}#ck code,#ck pre{font-family:ui-monospace,Menlo,Consolas,monospace}#ck code{background:#1a0f16;color:#f6ead8;border-radius:5px;padding:0 6px;white-space:nowrap}#ck pre{background:#1a0f16;color:#f6ead8;border-radius:8px;padding:6px 10px;margin:4px 0;font-size:13.5px;line-height:1.45;overflow:auto;white-space:pre}#ck pre i{color:#ffc94a;font-style:normal}#ck ol,#ck ul{margin:2px 0;padding-left:20px}#ck .n{color:var(--gold);font-weight:600}#ck .no{color:var(--accent)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.prog i{transition:none}}
+</style>
+</head><body>
+<nav aria-label="เมนูหน้า"><div class="wrap">
+<a href="#top">เริ่ม</a><a href="#rule">กฎข้อแรก</a><a href="#tools">4 เครื่องมือ</a><a href="#learn">เรียนก่อนทำ</a><a href="#paths">2 เส้นทาง</a><a href="#roblox">Roblox Studio</a><a href="#genres">ไม่ใช่แค่เทิร์น</a><a href="#cinema">โรงหนัง</a><a href="#cheat">กระดาษจด</a><a href="#setup">เตรียมแอป</a><a href="#exam">สอบ</a><a href="#lab" id="navlab" hidden>แบบฝึกลงมือ</a>
+</div></nav>
+
+<main class="wrap" id="top">
+<header class="hero">
+  <div>
+    <div class="lv">LV.0 · เริ่มจากศูนย์ ไม่ต้องเก่งอังกฤษ</div>
+    <h1>ห้องเรียนอัศวิน<br><em>สร้างเกมด้วย AI</em></h1>
+    <p class="lead">AI คือเครื่องมือที่ช่วยเราได้เยอะมาก แต่คนที่ตัดสินใจว่าจะทำเกมแบบไหน คือ ‘เรา’ ไม่ใช่มัน</p>
+    <div class="btns">
+      <a class="btn" href="#rule">เริ่มภารกิจ ▼</a>
+      <button class="btn alt" data-clip="intro">▶ ดูคลิปแรก</button>
+    </div>
+  </div>
+  <div>
+    <div class="stagebox"><canvas id="hero" aria-label="ภาพพิกเซลอัศวินดอนกับซานโชหน้ากังหันลม"></canvas></div>
+    <div class="quote" id="quote" aria-live="polite"></div>
+  </div>
+</header>
+
+<section id="rule">
+  <div class="lv">ด่านที่ 1</div>
+  <h2>กฎข้อแรก: ‘คน’ คือผู้กำหนดทุกอย่าง</h2>
+  <p class="mute">AI เร็วมาก แต่มันไม่รู้ว่าเกมของเรา ‘ควรสนุกตรงไหน’ สิ่งเหล่านี้เราต้องเลือกเอง:</p>
+  <div class="grid">
+    <div class="card"><h3>⚔️ ดาเมจบอส</h3><p class="sm">ตีแรงเท่าไร ถึงจะ ‘ตึงมือแต่ชนะได้’ ไม่ง่ายเกิน ไม่โหดเกิน</p></div>
+    <div class="card"><h3>❤️ เลือดของยูนิต</h3><p class="sm">ใครอึด ใครเปราะ ใครต้องปกป้อง ตัวเลขนี้คือบุคลิกของตัวละคร</p></div>
+    <div class="card"><h3>✨ สกิล</h3><p class="sm">ต้นทุนเท่าไร คูลดาวน์นานไหม ใช้แล้วรู้สึกคุ้มหรือเปล่า</p></div>
+    <div class="card"><h3>🎲 อีเวนต์</h3><p class="sm">เหตุการณ์สุ่ม รางวัล ความเสี่ยง จังหวะ ‘ตื่นเต้น’ ของเกม</p></div>
+    <div class="card"><h3>📖 เนื้อเรื่อง</h3><p class="sm">ใครคือใคร ทำไมต้องสู้ อะไรเปิดเผย อะไรเก็บเป็นปริศนา</p></div>
+    <div class="card"><h3>🎯 ‘ความสนุก’</h3><p class="sm">ต้องลองเล่นเองแล้วรู้สึก AI ไม่ได้เล่นแทนเรา</p></div>
+  </div>
+
+  <div class="say d"><b>ลองคิดดู:</b> เกมที่คุณชอบ เช่น Limbus Company ทำไมสกิลถึงออกแบบแบบนี้? ทุกตัวเลขมีคนนั่งคิดและเลือก ไม่ได้เกิดขึ้นเอง</div>
+  <p class="sm mute">(ตัวอย่างเกมเป็นความเข้าใจทั่วไป ถ้าสงสัยรายละเอียดจริง ให้เช็กจากตัวเกมอีกที)</p>
+
+  <details open>
+    <summary>🧪 ลองเป็นผู้ออกแบบ: ปรับตัวเลขแล้วดูว่า ‘สนุกไหม’</summary>
+    <p class="sm mute" style="margin-top:10px">สมมุติเกมเทิร์นเบส ตีกันทีละตา ลองขยับตัวเลขดู แล้วถามตัวเองว่า ‘แบบไหนที่เรารู้สึกว่าสนุก?’ คำตอบนี้ AI ให้ไม่ได้</p>
+    <div class="calc">
+      <label>เลือดบอส <output id="o1"></output><input id="bhp" type="range" min="100" max="5000" step="50" value="1500"></label>
+      <label>พลังโจมตีทีมเรา (ต่อตา) <output id="o2"></output><input id="pdm" type="range" min="10" max="600" step="10" value="180"></label>
+      <label>เลือดทีมเรา <output id="o3"></output><input id="php" type="range" min="100" max="3000" step="50" value="900"></label>
+      <label>พลังโจมตีบอส (ต่อตา) <output id="o4"></output><input id="bdm" type="range" min="10" max="800" step="10" value="200"></label>
+    </div>
+    <div class="bars">
+      <div class="sm">เราต้องใช้ <b id="tk"></b> ตา เพื่อล้มบอส</div><div class="bar"><i id="bk"></i></div>
+      <div class="sm">ทีมเรารอดได้ <b id="ts"></b> ตา ก่อนล้ม</div><div class="bar" id="bsw"><i id="bs"></i></div>
+    </div>
+    <div class="verdict" id="vd"></div>
+    <p class="sm mute" id="vd2"></p>
+  </details>
+</section>
+
+<section id="tools">
+  <div class="lv">ด่านที่ 2</div>
+  <h2>4 เครื่องมือ ใครทำอะไร</h2>
+  <p class="mute">เรียงตามลำดับการทำงานจริง สังเกตว่า ‘คำสั่ง’ และ ‘การตัดสินใจ’ ในกรอบสีแดง เป็นของเราเสมอ</p>
+  <div class="flow"><span class="me">ไอเดียเกม (เรา)</span><i>→</i><span>พรอมต์ (GPT)</span><i>→</i><span>โค้ด + ZIP (Claude)</span><i>→</i><span>เพลง ภาพ วิดีโอ (Gemini + Flow)</span><i>→</i><span class="me">ทดสอบ ปรับ ตัดสินใจ (เรา)</span></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1 · GPT <span class="tag">คิดคำสั่ง · หาข้อมูล · ภาพต้นแบบ</span></h3>
+      <p class="sm">ใช้ช่วยเรียบเรียงไอเดียให้ชัด หาข้อมูล เขียน ‘พรอมต์’ (คำสั่งที่เราสั่ง AI) และทำภาพต้นแบบตัวละครหรือฉาก ใช้ถามศัพท์ที่ไม่เข้าใจได้ด้วย</p>
+      <p class="sm"><b>ตัวอย่างพรอมต์:</b></p>
+      <div class="pbox"><pre>ฉันจะทำเกมเทิร์นเบส ผู้เล่น 3 คนสู้บอส 1 ตัว
+ช่วยถามคำถามฉัน 8 ข้อ เพื่อให้ไอเดียเกมชัดขึ้น
+(เรื่องกติกา ธีม ความยาก) ตอบเป็นภาษาง่าย ๆ</pre><button class="cp">คัดลอก</button></div>
+      <button class="cta btn alt" data-clip="prompt">▶ ดูคลิป: คำสั่งดี = ผลดี</button>
+    </div>
+    <div class="card">
+      <h3>2 · Claude <span class="tag">โค้ด → ZIP</span></h3>
+      <p class="sm">ใช้เขียนโค้ดเป็นหลัก แล้วสั่งให้ ‘แพ็กเป็นไฟล์ ZIP’ มีโควตาต่อวัน เมื่อใช้หมดต้องรอรอบใหม่ จึงควรเตรียมไอเดียและรายละเอียดให้ครบก่อนสั่ง ส่วนคำถามเล็ก ๆ ไปถามที่อื่นได้</p>
+      <p class="sm"><b>ตัวอย่างพรอมต์:</b></p>
+      <div class="pbox"><pre>ช่วยเขียนเกมเทิร์นเบสบนเว็บ เป็นไฟล์ index.html ไฟล์เดียว
+กติกา: ทีมเรา 3 ตัว สู้บอส 1 ตัว ผลัดกันตีทีละตา
+ตัวเลข: บอสเลือด 1500 ทีมเลือดรวม 900
+แล้วแพ็กทุกไฟล์เป็น ZIP ให้ดาวน์โหลด
+ตอบเป็นภาษาไทย</pre><button class="cp">คัดลอก</button></div>
+      <button class="cta btn alt" data-clip="zip">▶ ดูคลิป: โค้ด → ZIP → เล่นเกม</button>
+    </div>
+    <div class="card">
+      <h3>3 · Gemini <span class="tag">เพลง · ภาพ · วิดีโอ</span></h3>
+      <p class="sm">ใช้แต่งเพลงประกอบเกมและสร้างภาพ ข้อมูลตอนที่ผมค้น (อาจเปลี่ยนได้): สร้างเพลงในแอป Gemini ได้ครั้งละประมาณ 30 วินาที ต้องอายุ 18 ปีขึ้นไป เป็นเวอร์ชันทดลอง และรายชื่อภาษาที่รองรับตอนเปิดตัว <b>ยังไม่มีภาษาไทย</b> จึงควรเขียนพรอมต์ภาษาอังกฤษสั้น ๆ (ให้ GPT ช่วยแปลได้) เพลงทุกชิ้นมีลายน้ำ SynthID</p>
+      <div class="links"><a href="https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/" target="_blank" rel="noopener">ประกาศทางการ</a><a href="https://blog.google/products-and-platforms/products/gemini/tips-prompting-lyria-3/" target="_blank" rel="noopener">เคล็ดลับเขียนพรอมต์เพลง</a></div>
+    </div>
+    <div class="card">
+      <h3>4 · Google Flow <span class="tag">ทำวิดีโอ</span></h3>
+      <p class="sm">เครื่องมือทำภาพยนตร์สั้นด้วย AI ใช้โมเดลวิดีโอ Veo, โมเดลภาพ Imagen และ Gemini ช่วยแปลงคำอธิบายเป็นพรอมต์ มีฟีเจอร์เก็บ ‘ส่วนผสม’ (ingredients) เช่นตัวละครไว้ใช้ซ้ำให้หน้าตาคงเดิม ตอนเปิดตัวให้บริการสมาชิก Google AI Pro และ Ultra ในสหรัฐก่อน ให้เช็กว่าประเทศและแพ็กเกจของเราใช้ได้หรือไม่</p>
+      <div class="links"><a href="https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/" target="_blank" rel="noopener">ประกาศทางการ</a></div>
+    </div>
+  </div>
+  <p class="sm mute" style="margin-top:14px">⚠️ ชื่อฟีเจอร์ โควตา และราคาของเครื่องมือ AI เปลี่ยนบ่อย ใช้ข้อมูลในหน้านี้เป็นภาพรวม แล้วเช็กตัวเลขล่าสุดที่หน้าทางการเสมอ</p>
+</section>
+
+<section id="learn">
+  <div class="lv">ด่านที่ 3 · ด่านสำคัญที่สุด</div>
+  <h2>ทำไมต้อง ‘เรียนก่อนลงมือ’</h2>
+  <p>มีคนคิดว่า ‘ในเมื่อ AI เขียนโค้ดให้ ก็ไม่ต้องเรียนแล้ว’ นี่คือกับดักที่ใหญ่ที่สุด เพราะเหตุผลสามข้อ:</p>
+  <div class="grid">
+    <div class="card"><h3>1 · AI ผิดได้ และมั่นใจเสียด้วย</h3><p class="sm">โค้ดที่ได้มาอาจมีบั๊ก (ข้อผิดพลาด) ถ้าเราอ่านโค้ดไม่ออก เราจะบอกมันไม่ถูกว่าผิดตรงไหน ได้แต่เดาแล้วเสียโควตาไปเรื่อย ๆ</p></div>
+    <div class="card"><h3>2 · คำสั่งดีมาจากความเข้าใจ</h3><p class="sm">ถ้าไม่รู้ว่าเกมประกอบจากอะไร (ตัวเลข กติกา เงื่อนไข) เราจะสั่งได้แค่ ‘ทำเกมให้หน่อย’ แล้วได้ของที่ไม่ใช่ของเรา</p></div>
+    <div class="card"><h3>3 · ความเป็นตัวเรา</h3><p class="sm">ถ้าทุกคนสั่ง AI ด้วยคำสั่งเดียวกัน เกมก็เหมือนกันหมด สิ่งที่ทำให้เกมเป็น ‘ของเรา’ คือการตัดสินใจที่มาจากความรู้และรสนิยมของเรา</p></div>
+  </div>
+  <div class="say s"><b>เปรียบเทียบ:</b> เหมือนขับรถ ไม่ต้องสร้างเครื่องยนต์เองก็ได้ แต่ต้องรู้ว่าไฟเตือนสีแดงแปลว่าอะไร ไม่งั้นรถพังกลางทาง</div>
+  <div class="say d"><b>จำไว้:</b> การเรียนโค้ดไม่ได้แปลว่าต้องเป็นโปรแกรมเมอร์เต็มตัว เรียนแค่ ‘พอเข้าใจ’ ก็เปลี่ยนจากคนที่ถูก AI พาไป เป็นคนที่ควบคุม AI ได้แล้ว</div>
+  <button class="btn" data-clip="bug">▶ ดูคลิป: ศึกกังหันลมบั๊ก</button>
+
+  <h3 style="margin-top:34px">ศึกษาพื้นฐาน 4 อย่าง ก็เริ่มได้แล้ว</h3>
+  <dl>
+    <dt>ตัวแปร (variable)</dt><dd>กล่องที่ตั้งชื่อไว้เก็บค่า เช่น เลือดบอส = 500</dd>
+    <dt>เงื่อนไข (if)</dt><dd>‘ถ้า…ก็…’ เช่น ถ้าเลือดบอสหมด ก็ขึ้นว่าชนะ</dd>
+    <dt>วนซ้ำ (loop)</dt><dd>สั่งให้ทำซ้ำ เช่น ผลัดกันตีไปเรื่อย ๆ จนกว่าใครจะล้ม</dd>
+    <dt>ฟังก์ชัน (function)</dt><dd>ชุดคำสั่งที่ตั้งชื่อไว้เรียกใช้ซ้ำ เช่น ‘โจมตี’</dd>
+  </dl>
+
+  <details>
+    <summary>🧪 ลองอ่านโค้ดดู (ไม่ต้องเก่งอังกฤษ)</summary>
+    <pre>bossHP = 500          -- เลือดบอส
+damage = 30           -- พลังโจมตีของเรา
+bossHP = bossHP - damage   -- โจมตี 1 ครั้ง
+if bossHP &lt;= 0 then
+  print("ชนะ!")
+end</pre>
+    <div class="q" data-ans="0">
+      <b>ข้อ 1: อยากให้บอส ‘ตายช้าลง’ ต้องแก้ตรงไหน?</b>
+      <button data-i="0" data-fb="ถูก! damage น้อยลง บอสเสียเลือดช้าลง">เปลี่ยน damage = 30 เป็น damage = 10</button>
+      <button data-i="1" data-fb="ยังไม่ใช่ damage มากขึ้น บอสจะตายเร็วขึ้นนะ">เปลี่ยน damage = 30 เป็น damage = 90</button>
+      <button data-i="2" data-fb="ยังไม่ใช่ ลบบรรทัดแรกแล้วเกมจะไม่รู้ว่าบอสมีเลือดเท่าไร">ลบบรรทัด bossHP = 500</button>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-ans="1">
+      <b>ข้อ 2: ‘if bossHP &lt;= 0’ แปลว่าอะไร?</b>
+      <button data-i="0" data-fb="ยังไม่ใช่ ตัวเลขเลือดที่มากกว่า 0 แปลว่ายังไม่ตาย">ถ้าบอสยังเลือดเต็ม</button>
+      <button data-i="1" data-fb="ถูก! เลือดน้อยกว่าหรือเท่ากับ 0 คือเลือดหมด ก็ขึ้นว่าชนะ">ถ้าเลือดบอสหมดแล้ว</button>
+      <button data-i="2" data-fb="ยังไม่ใช่ นั่นคือคนละเรื่องกัน ดู bossHP อีกครั้ง">ถ้าเราตายแล้ว</button>
+      <div class="fb"></div>
+    </div>
+  </details>
+
+  <h3 style="margin-top:30px">ศัพท์ที่จะเจอบ่อย (แปลเป็นภาษาคน)</h3>
+  <dl>
+    <dt>Prompt (พรอมต์)</dt><dd>คำสั่งที่เราพิมพ์ให้ AI</dd>
+    <dt>Script (สคริปต์)</dt><dd>ไฟล์คำสั่งที่ทำให้เกมทำงาน</dd>
+    <dt>Bug (บั๊ก)</dt><dd>ข้อผิดพลาดในเกม</dd>
+    <dt>ZIP</dt><dd>ไฟล์ที่บีบหลายไฟล์ไว้รวมกัน ต้อง ‘แตก’ ก่อนใช้</dd>
+    <dt>Asset (แอสเซต)</dt><dd>ของประกอบเกม เช่น ภาพ เสียง โมเดล</dd>
+    <dt>Model (โมเดล)</dt><dd>ใน Roblox คือวัตถุ 3 มิติที่ประกอบจากหลายชิ้น</dd>
+    <dt>Part (พาร์ต)</dt><dd>ชิ้นพื้นฐานใน Roblox Studio เช่น บล็อก ทรงกลม</dd>
+    <dt>Luau</dt><dd>ภาษาเขียนโค้ดที่ Roblox ใช้</dd>
+  </dl>
+</section>
+
+<section id="paths">
+  <div class="lv">ด่านที่ 4</div>
+  <h2>สองเส้นทาง สองสไตล์ ปลายทางเดียวกัน</h2>
+  <p class="mute">แต่ละคนเริ่มจากจุดต่างกัน ไม่มีใครผิด เลือกเส้นทางที่ตรงกับตัวเอง แล้วติ๊กความคืบหน้าได้ (จำไว้ในเครื่องนี้)</p>
+  <div class="grid">
+    <div class="card">
+      <h3>🎨 สายวาดรูป · ยังไม่มีคอมพิวเตอร์</h3>
+      <p class="sm">จุดแข็งของเราคือ ‘ภาพ’ เกมที่ดูมีเอกลักษณ์เริ่มจากมือคนวาด ระหว่างรอคอมพิวเตอร์ ทำได้เยอะกว่าที่คิด</p>
+      <ul class="check" data-k="A"></ul>
+      <div class="prog"><i id="pA"></i></div>
+      <p class="sm mute" style="margin-top:10px">ข้อสังเกต: Roblox Studio ตามที่ทราบใช้บนคอมพิวเตอร์ (Windows/Mac) ไม่ใช่มือถือ ก่อนซื้อให้เช็กสเปกขั้นต่ำที่เว็บทางการของ Roblox</p>
+    </div>
+    <div class="card">
+      <h3>💻 สายมีคอมแล้ว · แต่ยังไม่กล้าเริ่ม</h3>
+      <p class="sm">ความรู้สึกว่า ‘ใหญ่เกินไป’ เป็นเรื่องปกติของทุกคน วิธีแก้คือทำให้ก้าวแรกเล็กจนไม่มีข้ออ้าง</p>
+      <ul class="check" data-k="B"></ul>
+      <div class="prog"><i id="pB"></i></div>
+      <p class="sm mute" style="margin-top:10px">ทำผิดไม่เป็นไร กด Ctrl+Z ย้อนกลับได้เสมอ</p>
+      <button class="cta btn alt" data-clip="step">▶ ดูคลิป: ก้าวแรก 10 นาที</button>
+    </div>
+  </div>
+  <div class="say s"><b>เคล็ดลับ:</b> ไม่เก่งอังกฤษก็ไม่เป็นไร! เอกสาร Roblox มีภาษาไทย (แปลด้วยเครื่อง อาจผิดบ้าง) ให้ GPT หรือ Claude ช่วยแปลศัพท์ได้ รู้ศัพท์ประมาณ 30 คำก็เริ่มได้แล้ว</div>
+</section>
+
+<section id="roblox">
+  <div class="lv">ด่านที่ 5</div>
+  <h2>Roblox Studio ก่อนทำแมพเกมเทิร์นเบส</h2>
+  <p class="mute">เพื่อนที่อยากทำเกมเทิร์นเบสในรูปแบบแมพ Roblox ต้องเริ่มจากรู้จักเครื่องมือก่อน โมเดลและฉากต่าง ๆ ควรปั้นด้วยมือเรา AI ช่วยได้ในเรื่องไอเดียและภาพอ้างอิง</p>
+
+  <ol class="steps">
+    <li><h3>สมัครบัญชีและติดตั้ง Studio</h3><p class="sm">ฟรีทั้งคู่ ทำตามบทเรียนทางการที่มีภาษาไทย</p><div class="links"><a target="_blank" rel="noopener" href="https://create.roblox.com/docs/th-th/tutorials/curriculums/studio">เรียนรู้เกี่ยวกับ Studio</a><a target="_blank" rel="noopener" href="https://create.roblox.com/docs/th-th/get-started/creating">เริ่มต้นสร้างบน Roblox</a></div></li>
+    <li><h3>รู้จักหน้าจอ 4 ส่วน</h3><p class="sm">Explorer (รายการทุกชิ้น), Viewport (ฉาก), Properties (ปรับค่า), แถบเครื่องมือด้านบน ดูภาพประกอบด้านล่าง</p></li>
+    <li><h3>ปั้นโมเดลด้วยมือเรา</h3><p class="sm">เริ่มจาก Part พื้นฐาน (บล็อก ทรงกลม ลิ่ม ทรงกระบอก) ประกอบเป็นอาคาร ต้นไม้ ฉากสู้ แล้วค่อยเรียนรู้การรวมชิ้น การเจาะ และการนำเข้าโมเดลจากโปรแกรมอื่นถ้าอยากไปไกลขึ้น</p><div class="links"><a target="_blank" rel="noopener" href="https://create.roblox.com/docs/th-th/tutorials/curriculums/building/get-started">บทเรียนการสร้าง (building)</a><a target="_blank" rel="noopener" href="https://create.roblox.com/docs/th-th/education/lesson-plans/roblox-developer/roblox-developer-1">พื้นฐาน Roblox Studio</a><a target="_blank" rel="noopener" href="https://create.roblox.com/docs/th-th/tutorials">บทเรียนทั้งหมด</a></div></li>
+    <li><h3>จัดสนามรบ</h3><p class="sm">พื้น แสง ช่องยืนของทีมเรากับบอส เกมเทิร์นเบสต้องมี ‘ตำแหน่งที่ตัวละครยืน’ ชัดเจน วาดแปลนบนกระดาษก่อนช่วยได้มาก</p></li>
+    <li><h3>สคริปต์แรก (Luau)</h3><p class="sm">เริ่มจากเล็กที่สุด เช่น สั่งให้ Part เปลี่ยนสีเมื่อแตะ แล้วให้ AI อธิบายทีละบรรทัดจนเราเข้าใจ</p></li>
+    <li><h3>ระบบเทิร์น</h3><p class="sm">คิดเป็นวงรอบ: เลือกว่าใครได้เล่นตานี้ → เลือกคำสั่ง → คำนวณผล → เช็กว่าจบหรือยัง → ตาถัดไป ดูแผนภาพด้านล่าง</p></li>
+  </ol>
+
+  <figure>
+    <svg class="fig" viewBox="0 0 640 330" role="img" aria-label="แผนผังหน้าจอ Roblox Studio แบบย่อ">
+      <rect x="10" y="10" width="620" height="310" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <rect x="20" y="20" width="600" height="38" rx="6" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="320" y="45" text-anchor="middle" font-size="16">แถบเครื่องมือ: ย้าย · ย่อขยาย · หมุน · Part</text>
+      <rect x="20" y="68" width="140" height="242" rx="6" fill="var(--card)" stroke="var(--teal)" stroke-width="2"/>
+      <text x="90" y="92" text-anchor="middle" font-size="16">Explorer</text>
+      <text x="90" y="114" text-anchor="middle" font-size="13" style="fill:var(--mute)">รายการทุกชิ้นในโลก</text>
+      <g fill="var(--line)"><rect x="34" y="132" width="90" height="8"/><rect x="46" y="150" width="70" height="8"/><rect x="46" y="168" width="80" height="8"/><rect x="34" y="186" width="60" height="8"/></g>
+      <rect x="170" y="68" width="300" height="242" rx="6" fill="color-mix(in srgb,var(--san) 20%,var(--bg2))" stroke="var(--san)" stroke-width="2"/>
+      <text x="320" y="92" text-anchor="middle" font-size="16">Viewport</text>
+      <text x="320" y="114" text-anchor="middle" font-size="13" style="fill:var(--mute)">ฉากที่เราปั้น</text>
+      <polygon points="260,250 380,250 420,285 220,285" fill="var(--teal)" opacity=".5"/>
+      <rect x="290" y="190" width="50" height="50" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="350" y="210" width="34" height="34" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="480" y="68" width="140" height="242" rx="6" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="550" y="92" text-anchor="middle" font-size="16">Properties</text>
+      <text x="550" y="114" text-anchor="middle" font-size="13" style="fill:var(--mute)">ปรับสี ขนาด วัสดุ</text>
+      <g fill="var(--line)"><rect x="494" y="132" width="50" height="8"/><rect x="552" y="132" width="52" height="8"/><rect x="494" y="152" width="50" height="8"/><rect x="552" y="152" width="40" height="8"/><rect x="494" y="172" width="50" height="8"/><rect x="552" y="172" width="52" height="8"/></g>
+    </svg>
+    <figcaption>ภาพแผนผังย่อที่เราวาดขึ้นเพื่ออธิบาย ไม่ใช่ภาพหน้าจอจริง ภาพจริงดูได้ในบทเรียนทางการด้านบน</figcaption>
+  </figure>
+
+  <figure>
+    <svg class="fig" viewBox="0 0 640 170" role="img" aria-label="วงรอบของเกมเทิร์นเบส">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--mute)"/></marker></defs>
+      <g font-size="14" text-anchor="middle">
+        <rect x="14" y="52" width="104" height="56" rx="10" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/><text x="66" y="76">ใครเล่น</text><text x="66" y="96">ตานี้?</text>
+        <rect x="140" y="52" width="104" height="56" rx="10" fill="var(--card)" stroke="var(--teal)" stroke-width="2"/><text x="192" y="76">เลือก</text><text x="192" y="96">คำสั่ง</text>
+        <rect x="266" y="52" width="104" height="56" rx="10" fill="var(--card)" stroke="var(--san)" stroke-width="2"/><text x="318" y="76">คำนวณ</text><text x="318" y="96">ผล</text>
+        <rect x="392" y="52" width="104" height="56" rx="10" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="444" y="76">จบเกม</text><text x="444" y="96">หรือยัง?</text>
+        <rect x="518" y="52" width="108" height="56" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="572" y="76">ตา</text><text x="572" y="96">ถัดไป</text>
+      </g>
+      <g stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"><line x1="118" y1="80" x2="138" y2="80"/><line x1="244" y1="80" x2="264" y2="80"/><line x1="370" y1="80" x2="390" y2="80"/><line x1="496" y1="80" x2="516" y2="80"/></g>
+      <path d="M572 108 V148 H66 V110" fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="320" y="30" text-anchor="middle" font-size="14" style="fill:var(--mute)">วนซ้ำไปเรื่อย ๆ จนกว่าใครจะล้ม · ตัวเลขทุกจุดเราเป็นคนกำหนด</text>
+    </svg>
+    <figcaption>วงรอบตาของเกมเทิร์นเบส</figcaption>
+  </figure>
+
+  <h3>หาคลิปสอนดู</h3>
+  <p class="sm">ผมเปิดดูคลิปบน YouTube โดยตรงไม่ได้ จึงให้ลิงก์ค้นหาแทน แนะนำเลือกคลิปที่ล่าสุด สอนเป็นขั้นตอน และเสียงชัด แล้วลองทำตามทีละขั้น</p>
+  <div class="links">
+    <a data-yt="Roblox Studio สอนใช้งานเบื้องต้น มือใหม่" target="_blank" rel="noopener">▶ ค้นคลิป: เริ่มต้นใช้ Studio</a>
+    <a data-yt="Roblox Studio สอนสร้างแมพ Part Union" target="_blank" rel="noopener">▶ ค้นคลิป: สร้างแมพ/โมเดล</a>
+    <a data-yt="Roblox Studio Luau สคริปต์ มือใหม่" target="_blank" rel="noopener">▶ ค้นคลิป: สคริปต์ Luau</a>
+  </div>
+  <button class="btn" data-clip="studio" style="margin-top:14px">▶ ดูคลิปพิกเซล: ทัวร์หน้าจอ Studio</button>
+</section>
+
+<section id="genres">
+  <div class="lv">ด่านที่ 6</div>
+  <h2>ไม่ได้มีแค่เกมเทิร์นเบส</h2>
+  <p class="mute">วิธีคิดเดียวกันใช้ได้กับทุกแนว ถามเสมอว่า ‘อะไรบ้างที่เราต้องเป็นคนเลือก?’</p>
+  <div class="grid">
+    <div class="card"><h3>🎵 เกมจังหวะ</h3><p class="sm">ช่วงเวลาตัดสินว่ากดตรง (Perfect/Good) ความเร็วโน้ต แม้กระทั่งความหน่วงของหูฟัง คนเล่นรู้สึกได้ทั้งหมด และเราเป็นคนเลือกค่าเหล่านี้</p></div>
+    <div class="card"><h3>👻 เกมสยองขวัญ</h3><p class="sm">ผีจะโผล่เมื่อไร อยู่ตรงไหน เงียบนานแค่ไหน จังหวะความกลัวไม่มีสูตรตายตัว ต้องลองเล่นแล้วปรับ</p></div>
+    <div class="card"><h3>🚀 เกมแนวตั้ง</h3><p class="sm">รูปแบบกระสุน ความเร็ว จำนวนศัตรู ความยากที่ค่อย ๆ ขึ้น หน้าที่ของเราคือออกแบบ ‘ลีลา’ ของด่าน</p></div>
+    <div class="card"><h3>⚔️ แนวสู้ปะทะแบบเกมที่เราชอบ</h3><p class="sm">เกมอย่าง Limbus Company มีระบบปะทะ ค่าสติ และตัวละครที่มีบุคลิกชัด ลองแยกดูว่าแต่ละอย่างเกิดจากการตัดสินใจอะไร แล้วเอาวิธีคิดมาใช้กับเกมเรา</p></div>
+    <div class="card"><h3>📱 แอปพลิเคชัน</h3><p class="sm">เช่นแอปแปลภาษา หลักการเดียวกัน แต่มีเรื่องขนาดไฟล์และการส่งงาน (บางที่จำกัดประมาณ 30MB) เรื่องนี้จะแยกมาเล่าละเอียดทีหลัง</p></div>
+  </div>
+</section>
+
+<section id="cinema">
+  <div class="lv">โรงหนังพิกเซล</div>
+  <h2>คลิปสอนทั้งหมด</h2>
+  <p class="mute">กดดูได้เลย มีปุ่มหยุด ข้ามไปข้างหน้าหรือย้อนกลับได้ ดูซ้ำกี่รอบก็ได้</p>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<section id="cheat">
+  <div class="lv">บทสุดท้าย</div>
+  <h2>กระดาษจดของอัศวิน: ลำดับการเขียนโค้ด</h2>
+  <p class="mute">สรุปโค้ดที่ควรรู้ในหน้าเดียว และที่สำคัญคือ ‘ต้องเริ่มอะไร → ตามด้วยอะไร → ปิดอะไร’ ชุดโค้ดนี้ออกแบบไว้ใช้กับเกมฝึกเขียนโค้ด ‘อัศวินนักเขียนโค้ด’ ที่จะมาในภายหลัง ตอนนี้ใช้เป็นแผนที่ให้เห็นว่าโค้ดเรียงลำดับกันอย่างไร อ่านผ่านก่อนไปเตรียมแอปและสอบ</p>
+  <p class="sm"><a target="_blank" rel="noopener" href="knight-cheatsheet.pdf">📄 ไฟล์ PDF สำหรับปริ้นท์ (A4 หน้าเดียว)</a></p>
+  <div id="ck">
+<p class="sub">โค้ดทั้งหมดที่ใช้ในเกม "อัศวินนักเขียนโค้ด" จดแล้วจำได้เลย</p>
+<div class="say"><b>ดอน:</b> จงจดให้ขึ้นใจ! อักขระทุกตัวคืออาวุธ!  <b>ซานโช่:</b> ขอรับ แต่ท่านลืมวงเล็บอีกแล้วนะขอรับ</div>
+<div class="g">
+
+<div class="b"><h2>⭐ 6 กฎเหล็ก</h2><ol>
+<li>พิมพ์ตัวเล็ก/ใหญ่ให้ตรง <code>attack()</code> ถูก แต่ <code>Attack()</code> ผิด</li>
+<li>จบทุกคำสั่งด้วย <code>;</code></li>
+<li>วงเล็บ <code>( )</code> ต้องมีเปิด-ปิดคู่กัน</li>
+<li>ปีกกา <code>{ }</code> เปิดกี่อัน ต้องปิดเท่านั้น</li>
+<li>โค้ดเขียนเป็นภาษาอังกฤษ (ภาษาไทยใช้ได้เฉพาะหลัง <code>//</code>)</li>
+<li>โหมดสู้บอสห้ามแก้ค่า แก้ได้ที่โหมดนักพัฒนาเท่านั้น</li></ol></div>
+
+<div class="b"><h2>⚔️ คำสั่ง (ปิดท้ายด้วย ( ) และ ; เสมอ)</h2><table>
+<tr><td><code>attack();</code></td><td>ตีธรรมดา ดาเมจ 300</td></tr>
+<tr><td><code>skill1();</code></td><td>สกิล 1 ดาเมจ 800 เสียมานา 50</td></tr>
+<tr><td><code>skill2();</code></td><td>สกิล 2 ดาเมจ 800 เสียมานา 50</td></tr>
+<tr><td><code>say(boss.hp);</code></td><td>พูดค่าออกหน้าจอ (ไว้ตรวจดู)</td></tr></table>
+<p class="sub" style="margin:4px 0 0">1 คำสั่ง = 1 เทิร์น แล้วบอสโจมตีกลับ มานาไม่พอ = เสียเทิร์นเปล่า</p></div>
+
+<div class="b"><h2>📦 ชื่อค่า (ตัวแปร)</h2><table>
+<tr><th>ชื่อ</th><th>แปลว่า</th><th>เริ่มที่</th></tr>
+<tr><td><code>player.hp</code></td><td>เลือดเรา</td><td>700</td></tr>
+<tr><td><code>player.mana</code></td><td>มานาเรา</td><td>100</td></tr>
+<tr><td><code>player.atk</code></td><td>ดาเมจตีธรรมดาของเรา</td><td>300</td></tr>
+<tr><td><code>boss.hp</code></td><td>เลือดบอส</td><td>1500</td></tr>
+<tr><td><code>boss.atk</code></td><td>ดาเมจของบอส</td><td>150</td></tr>
+<tr><td><code>skill1.damage</code></td><td>ดาเมจสกิล 1</td><td>800</td></tr>
+<tr><td><code>skill1.cost</code></td><td>มานาที่สกิล 1 กิน</td><td>50</td></tr>
+<tr><td><code>skill2.damage / .cost</code></td><td>ของสกิล 2</td><td>800 / 50</td></tr></table>
+<p class="sub" style="margin:4px 0 0">เขียน <code>บอส.จุด.ค่า</code> อ่านว่า "ค่านั้น ของบอส"</p></div>
+
+<div class="b"><h2>🔣 เครื่องหมายทั้งหมด</h2><table>
+<tr><td><code>( )</code></td><td>วงเล็บกลม ใส่เงื่อนไข หรือต่อท้ายคำสั่ง</td></tr>
+<tr><td><code>{ }</code></td><td>ปีกกา กล่องรวมคำสั่ง (เปิด { ปิด })</td></tr>
+<tr><td><code>;</code></td><td>จบคำสั่ง</td></tr>
+<tr><td><code>.</code></td><td>จุด = "ของ" เช่น <code>boss.hp</code></td></tr>
+<tr><td><code>=</code></td><td>ตั้งค่า (ใส่ค่าให้) <code>boss.hp = 3000;</code></td></tr>
+<tr><td><code>===</code></td><td>เท่ากันไหม (ใช้ใน if) <code>boss.hp === 0</code></td></tr>
+<tr><td><code>!==</code></td><td>ไม่เท่ากัน</td></tr>
+<tr><td><code>&gt;  &lt;</code></td><td>มากกว่า / น้อยกว่า</td></tr>
+<tr><td><code>&gt;=  &lt;=</code></td><td>มากกว่าหรือเท่ากับ / น้อยกว่าหรือเท่ากับ</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>"และ" ต้องจริงทั้งสองข้าง</td></tr>
+<tr><td><code>||</code></td><td>"หรือ" จริงข้างใดข้างหนึ่งก็พอ</td></tr>
+<tr><td><code>!</code></td><td>"ไม่" กลับค่าจริงเป็นเท็จ</td></tr>
+<tr><td><code>+ - * /</code></td><td>บวก ลบ คูณ หาร <code>boss.hp = 500 * 6;</code></td></tr>
+<tr><td><code>//</code></td><td>หมายเหตุ บรรทัดนั้นไม่ถูกรัน (เขียนไทยได้)</td></tr></table></div>
+
+<div class="b wide"><h2>🧱 ลำดับการเขียน: เริ่มอะไร → ตามอะไร → ปิดอะไร</h2>
+<div class="g" style="margin-top:4px">
+<div><span class="n">if (ถ้า)</span>
+<pre><i>if</i> ( เงื่อนไข ) <i>{</i>
+  คำสั่ง;
+<i>}</i></pre>
+<ol style="font-size:13px"><li>พิมพ์ <code>if</code></li><li>เปิด <code>(</code> เขียนเงื่อนไข ปิด <code>)</code></li><li>เปิด <code>{</code></li><li>คำสั่ง จบด้วย <code>;</code></li><li>ปิด <code>}</code></li></ol></div>
+<div><span class="n">else (ไม่งั้น) ต่อท้าย } ของ if เสมอ</span>
+<pre>if ( เงื่อนไข ) {
+  คำสั่ง A;
+<i>} else {</i>
+  คำสั่ง B;
+}
+<i>} else if</i> ( เงื่อนไขใหม่ ) {  <i>// ถ้ามีหลายทาง</i></pre></div>
+<div><span class="n">while (ทำซ้ำตราบที่เงื่อนไขยังจริง)</span>
+<pre><i>while</i> ( เงื่อนไข ) <i>{</i>
+  คำสั่ง;
+<i>}</i></pre>
+<p class="no" style="font-size:13px;margin:2px 0">ในปีกกาต้องมีคำสั่งที่ทำให้เงื่อนไขเปลี่ยน เช่น <code>attack();</code> ไม่งั้นวนไม่จบ</p></div>
+<div><span class="n">ตัวแปรของเราเอง (ไม่บังคับ)</span>
+<pre><i>let</i> round = 0;      <i>// สร้าง</i>
+round = round + 1;  <i>// เพิ่ม 1</i></pre>
+<p class="sub" style="margin:2px 0">ชื่อใช้ตัวอังกฤษ ห้ามเว้นวรรค</p></div>
+</div></div>
+
+<div class="b wide"><h2>🧪 สูตรสำเร็จ ลอกแล้วแก้ได้</h2>
+<div class="g" style="margin-top:4px">
+<div><span class="n">ตีจนจบการต่อสู้</span><pre>while (boss.hp > 0 &amp;&amp; player.hp > 0) {
+  attack();
+}</pre></div>
+<div><span class="n">ใช้สกิลเมื่อมานาพอ</span><pre>if (player.mana >= skill1.cost) {
+  skill1();
+} else {
+  attack();
+}</pre></div>
+<div><span class="n">เลือกตามเลือดบอส</span><pre>if (boss.hp > 1000) {
+  skill1();
+} else if (boss.hp > 300) {
+  skill2();
+} else {
+  attack();
+}</pre></div>
+<div><span class="n">โหมดนักพัฒนา: ตั้งค่าเอง</span><pre>boss.hp = 3000;
+boss.atk = 60;
+skill1.damage = 500;
+// แล้วเขียน while + if ต่อ</pre></div>
+</div></div>
+
+<div class="b"><h2>🐞 ผิดบ่อย แก้ยังไง</h2><table>
+<tr><td class="no">ลืม ;</td><td>เติม <code>;</code> ท้ายคำสั่ง</td></tr>
+<tr><td class="no">attack;</td><td>ลืม <code>( )</code> ต้องเป็น <code>attack();</code></td></tr>
+<tr><td class="no">Attack()</td><td>ตัวใหญ่ผิด ใช้ตัวเล็กทั้งหมด</td></tr>
+<tr><td class="no">if (x = 5)</td><td>ใช้ <code>=</code> ผิดที่ ในเงื่อนไขใช้ <code>===</code></td></tr>
+<tr><td class="no">ลืมปิด } หรือ )</td><td>นับคู่เปิด-ปิดให้เท่ากัน</td></tr>
+<tr><td class="no">while ไม่จบ</td><td>ใส่ <code>attack();</code> ในปีกกา</td></tr>
+<tr><td class="no">แก้ค่าไม่ได้</td><td>ย้ายไปโหมดนักพัฒนา</td></tr></table></div>
+
+<div class="b"><h2>📖 ศัพท์อังกฤษ → ไทย</h2><table>
+<tr><td><code>if</code></td><td>ถ้า</td><td><code>else</code></td><td>ไม่งั้น</td></tr>
+<tr><td><code>while</code></td><td>ตราบที่ / วนซ้ำ</td><td><code>let</code></td><td>สร้างตัวแปร</td></tr>
+<tr><td><code>player</code></td><td>ผู้เล่น</td><td><code>boss</code></td><td>บอส</td></tr>
+<tr><td><code>hp</code></td><td>เลือด</td><td><code>mana</code></td><td>มานา</td></tr>
+<tr><td><code>atk</code></td><td>พลังโจมตี</td><td><code>damage</code></td><td>ดาเมจ</td></tr>
+<tr><td><code>cost</code></td><td>ราคา (มานาที่เสีย)</td><td><code>skill</code></td><td>สกิล</td></tr>
+<tr><td><code>attack</code></td><td>โจมตี</td><td><code>say</code></td><td>พูด</td></tr></table></div>
+
+</div>
+<div class="say" style="margin-top:12px"><b>ดอน:</b> เมื่อจดครบ จงลองเขียนเอง  <b>ซานโช่:</b> ผิดก็ไม่เป็นไรขอรับ อ่านข้อความแจ้งเตือนแล้วแก้ใหม่</div>
+</div>
+</section>
+
+<section id="setup">
+  <div class="lv">เตรียมของก่อนสอบ</div>
+  <h2>ดาวน์โหลดแอปที่ต้องใช้</h2>
+  <p class="mute">ติดตั้งและสมัครบัญชีให้ครบก่อน จะได้พร้อมลงมือทำแบบฝึกหลังสอบผ่าน กดลิงก์เพื่อไปที่หน้าทางการ (เปิดในแท็บใหม่)</p>
+  <div class="grid">
+    <div class="card"><h3>🧱 Roblox Studio <span class="tag">คอมพิวเตอร์</span></h3><p class="sm">โปรแกรมสร้างแมพ Roblox ใช้บนคอมพิวเตอร์ (Windows/Mac) ฟรี ทำตามขั้นตอนติดตั้งของหน้าทางการ</p><div class="links"><a target="_blank" rel="noopener" href="https://create.roblox.com/docs/tutorials/curriculums/studio/install-studio">วิธีติดตั้ง Studio</a><a target="_blank" rel="noopener" href="https://create.roblox.com/docs/th-th/tutorials/curriculums/studio">บทเรียนภาษาไทย</a></div></div>
+    <div class="card"><h3>💬 ChatGPT (GPT) <span class="tag">คิดพรอมต์</span></h3><p class="sm">ใช้ถามและเขียนพรอมต์ มีแอปมือถือด้วย ค้นชื่อใน App Store หรือ Play Store ได้</p><div class="links"><a target="_blank" rel="noopener" href="https://chatgpt.com">เปิด ChatGPT</a></div></div>
+    <div class="card"><h3>🧑‍💻 Claude <span class="tag">เขียนโค้ด</span></h3><p class="sm">ใช้เขียนโค้ดและแพ็กเป็น ZIP มีโควตาต่อวัน ควรเตรียมคำสั่งให้ชัดก่อนใช้</p><div class="links"><a target="_blank" rel="noopener" href="https://claude.ai">เปิด Claude</a></div></div>
+    <div class="card"><h3>🎵 Gemini <span class="tag">เพลง · ภาพ</span></h3><p class="sm">ใช้แต่งเพลงและสร้างภาพประกอบเกม ใช้บัญชี Google สมัครได้เลย</p><div class="links"><a target="_blank" rel="noopener" href="https://gemini.google.com">เปิด Gemini</a></div></div>
+    <div class="card"><h3>🎬 Google Flow <span class="tag">วิดีโอ</span></h3><p class="sm">ใช้ทำวิดีโอด้วย AI ใช้บัญชี Google และต้องเช็กว่าประเทศกับแพ็กเกจของเราใช้ได้หรือไม่</p><div class="links"><a target="_blank" rel="noopener" href="https://labs.google/fx/tools/flow">เปิด Flow</a><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/">อ่านรายละเอียด</a></div></div>
+    <div class="card"><h3>🌐 เบราว์เซอร์ (เช่น Chrome) <span class="tag">เล่นเกม</span></h3><p class="sm">ใช้เปิดไฟล์ index.html ของเกมที่ทำ เบราว์เซอร์ตัวไหนก็ได้ ถ้ายังไม่มีลองใช้ Chrome</p><div class="links"><a target="_blank" rel="noopener" href="https://www.google.com/chrome/">ดาวน์โหลด Chrome</a></div></div>
+  </div>
+  <p class="sm mute" style="margin-top:12px">ไฟล์ ZIP ไม่ต้องโหลดโปรแกรมเพิ่ม ปกติ Windows และ Mac แตกไฟล์ได้เองในตัว (คลิกขวาเลือกแตกไฟล์ หรือดับเบิลคลิกบน Mac) ชื่อหน้าและขั้นตอนของแต่ละเว็บอาจเปลี่ยนได้ ถ้าลิงก์ไม่ตรง ให้ค้นชื่อโปรแกรมแล้วเข้าจากเว็บทางการเท่านั้น</p>
+</section>
+
+<section id="exam">
+  <div class="lv">ด่านสุดท้าย</div>
+  <h2>ข้อสอบ 25 ข้อ</h2>
+  <p class="mute">ทดสอบว่าเข้าใจสิ่งที่เรียนไปแค่ไหน ต้องตอบถูกตั้งแต่ครั้งแรกให้ได้ <b>15 ข้อขึ้นไป</b> จึงจะผ่าน ตอบผิดจะบอกเหตุผลและลองใหม่ได้ แต่ข้อนั้นจะไม่ได้คะแนน</p>
+  <div class="card" id="exbox"></div>
+</section>
+
+<section id="lab" hidden>
+  <div class="lv">ด่านโบนัส · ปลดล็อกแล้ว</div>
+  <h2>แบบฝึกลงมือทำ</h2>
+  <p>ยินดีด้วย คุณผ่านข้อสอบแล้ว ต่อไปคือลงมือสร้างเกมของตัวเองจริง ๆ ทำตามลำดับนี้:</p>
+  <ol class="steps">
+    <li><h3>กรอกข้อมูลเกมของคุณเอง</h3><p class="sm">กรอกช่องด้านล่างให้ครบ ทุกตัวเลขคุณเป็นคนเลือกเอง ช่องที่ยังว่างจะเป็น ‘???’ ในข้อความ</p></li>
+    <li><h3>คัดลอกข้อความ แล้วส่งให้ GPT</h3><p class="sm">GPT จะถามคำถาม 8 ข้อเพื่อเข้าใจแนวเกมของคุณ ตอบด้วยความคิดของตัวเองให้ครบ GPT จะสรุปเป็นเอกสารแนวคิดเกม</p></li>
+    <li><h3>ส่งเอกสารแนวคิดให้ Claude สร้างเกม</h3><p class="sm">ให้ Claude เขียนเกมเป็น index.html แล้วแพ็กเป็น ZIP จากนั้นแตก ZIP และลองเล่นเอง ถ้ามีบั๊กให้บอก Claude ว่าเจออะไร</p></li>
+    <li><h3>เตรียมตัวไปให้ตรวจเกม</h3><p class="sm">ส่งไฟล์เกมให้ผู้ตรวจ และเตรียมอธิบายด้วยคำพูดของตัวเอง: เกมมีระบบหลักอะไรบ้าง, ส่วนของโค้ดที่ไม่เข้าใจ คุณถามหรือหาคำตอบอย่างไร, บั๊กที่เจอและวิธีแก้</p></li>
+  </ol>
+  <div class="card">
+    <h3>ข้อมูลเกมของคุณ</h3>
+    <div class="calc" id="labf">
+      <label>ชื่อเกม<input data-f="name" type="text" maxlength="60" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+      <label>เกมเป็นแนวตั้งหรือแนวนอน<input data-f="orient" type="text" maxlength="40" placeholder="เช่น แนวตั้ง" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+      <label>จำนวนยูนิตของผู้เล่น<input data-f="units" type="text" maxlength="20" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+      <label>จำนวนบอสทั้งหมด<input data-f="bosses" type="text" maxlength="20" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+      <label>HP ของยูนิตผู้เล่น<input data-f="uhp" type="text" maxlength="30" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+      <label>HP ของบอส<input data-f="bhp" type="text" maxlength="30" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+      <label>Damage ของยูนิตผู้เล่น<input data-f="udm" type="text" maxlength="30" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+      <label>Damage ของบอส<input data-f="bdm" type="text" maxlength="30" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit"></label>
+    </div>
+    <h3 style="margin-top:20px">ข้อความที่ต้องคัดลอกไปส่งให้ GPT</h3>
+    <div class="pbox"><pre id="labp" style="max-height:420px;overflow:auto"></pre><button class="cp">คัดลอก</button></div>
+    <p class="sm mute">ข้อความนี้เป็นพรอมต์สำหรับสร้างแนวเกมเท่านั้น ยังไม่ใช่ขั้นตอนเขียนโค้ด ถ้ากรอกข้อมูลขัดกัน GPT จะถามคุณก่อนแก้</p>
+  </div>
+</section>
+
+<section id="bonus">
+  <div class="lv">โบนัส · เล่นสนุก ๆ</div>
+  <h2>เกมฝึกเขียนโค้ด: อัศวินนักเขียนโค้ด</h2>
+  <p>เรียนโค้ดจากบทเรียนในเกม 8 บท แล้วปลดล็อกโหมดสู้บอสและโหมดนักพัฒนา ใช้ควบคู่กับ ‘กระดาษจดของอัศวิน’ ด้านบน เป็นเกมไว้ฝึกเขียนโค้ดด้วยตัวเองแบบสนุก ๆ ไม่นับคะแนนสอบ</p>
+  <div class="btns"><a class="btn" target="_blank" rel="noopener" href="code-knight.html">▶ เปิดเกมอัศวินนักเขียนโค้ด</a></div>
+  <p class="sm mute" style="margin-top:10px">ไฟล์เกมอยู่ในโฟลเดอร์ code-knight ของชุดนี้ เปิดได้โดยไม่ต้องใช้อินเทอร์เน็ต (ฟอนต์อาจเปลี่ยนเป็นฟอนต์ระบบ)</p>
+</section>
+
+<footer>
+  <p>ตัวละครดอนกับซานโชในหน้านี้เป็นภาพพิกเซลต้นฉบับ ได้แรงบันดาลใจจากอัศวินผู้ทะนงกับผู้ติดตามในวรรณกรรมคลาสสิกของเซร์บันเตส บทพูดเขียนขึ้นใหม่ทั้งหมด ไม่ได้คัดลอกจากเกมหรือภาพใด</p>
+  <p>ข้อมูลเครื่องมืออ้างอิงจากหน้าทางการ ณ เวลาที่เขียน อาจเปลี่ยนแปลงได้ ·
+  <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/">Google Flow</a> ·
+  <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/">Gemini สร้างเพลง</a> ·
+  <a target="_blank" rel="noopener" href="https://create.roblox.com/docs/th-th/tutorials">Roblox Creator Hub</a></p>
+</footer>
+</main>
+
+<div id="th" role="dialog" aria-modal="true" aria-labelledby="thT">
+  <div class="in">
+    <div class="top"><h3 id="thT"></h3><button class="x" id="thX">✕ ปิด</button></div>
+    <canvas id="tc"></canvas>
+    <div id="bub"><b id="bw"></b><p id="bt"></p></div>
+    <div class="ctl">
+      <button id="bPrev" class="g" aria-label="ย้อนกลับ">⏮</button>
+      <button id="bPlay">⏸ หยุด</button>
+      <button id="bNext" class="g" aria-label="ถัดไป">⏭</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var W=192,H=108;
+var FNT={A:[2,5,7,5,5],B:[6,5,6,5,6],C:[3,4,4,4,3],D:[6,5,5,5,6],E:[7,4,6,4,7],F:[7,4,6,4,4],G:[3,4,5,5,3],H:[5,5,7,5,5],I:[7,2,2,2,7],J:[1,1,1,5,2],K:[5,5,6,5,5],L:[4,4,4,4,7],M:[5,7,7,5,5],N:[6,5,5,5,5],O:[2,5,5,5,2],P:[6,5,6,4,4],Q:[2,5,5,6,3],R:[6,5,6,5,5],S:[3,4,2,1,6],T:[7,2,2,2,2],U:[5,5,5,5,7],V:[5,5,5,5,2],W:[5,5,7,7,5],X:[5,5,2,5,5],Y:[5,5,2,2,2],Z:[7,1,2,4,7],'1':[2,6,2,2,7],'0':[7,5,5,5,7],'!':[2,2,2,0,2],'?':[6,1,2,0,2],'.':[0,0,0,0,2]};
+function ptxt(g,s,x,y,c){g.fillStyle=c;s=String(s).toUpperCase();for(var i=0;i<s.length;i++){var gl=FNT[s[i]];if(gl){for(var r=0;r<5;r++)for(var q=0;q<3;q++)if((gl[r]>>(2-q))&1)g.fillRect(x+i*4+q,y+r,1,1)}}}
+function R(g,c,x,y,w,h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+
+/* ---------- sprites ---------- */
+function drawDon(g,a,t,dir){
+  var walk=a.walk,leg=walk?(Math.floor(t/130)%2):0,bob=(!walk&&a.pose!=='hurt')?Math.round(Math.sin(t/320)):0,yo=bob;
+  if(a.pose==='cheer')yo=-Math.abs(Math.round(Math.sin(t/180)*2));
+  var shk=a.pose==='hurt'?Math.round(Math.sin(t/40)):0;
+  g.save();g.translate(Math.round(a.x)+shk,Math.round(a.y));g.scale(dir,1);
+  R(g,'rgba(0,0,0,.35)',-7,0,14,2);
+  var fl=Math.round(Math.sin(t/200));
+  R(g,'#b3263f',-8+fl-(walk?1:0),-16+yo,4,12);
+  R(g,'#4a5361',-4,-6,3,leg?5:6);R(g,'#4a5361',1,-6,3,leg?6:5);
+  R(g,'#2a2f3d',-5,-1,4,1);R(g,'#2a2f3d',1,-1,4,1);
+  R(g,'#98a6b8',-5,-16+yo,10,10);R(g,'#7b8a9e',2,-16+yo,3,10);R(g,'#5a4630',-5,-8+yo,10,2);R(g,'#ffc857',-1,-13+yo,2,2);
+  R(g,'#f1c09a',-3,-21+yo,6,5);R(g,'#2a1a3d',-1,-20+yo,1,1);R(g,'#2a1a3d',2,-20+yo,1,1);
+  R(g,'#6b4a2e',-1,-18+yo,4,1);R(g,'#6b4a2e',0,-17+yo,2,2);
+  R(g,'#b8962f',-5,-22+yo,10,1);R(g,'#d9b84a',-4,-24+yo,8,2);R(g,'#f0d27a',-3,-25+yo,6,1);R(g,'#c0334d',0,-28+yo,1,3);
+  var p=a.pose;
+  if(p==='charge'){R(g,'#98a6b8',5,-13+yo,3,2);R(g,'#9b6b3a',5,-12+yo,22,1);R(g,'#e6edf5',27,-13+yo,4,3)}
+  else if(p==='read'){R(g,'#7a3b8f',4,-14+yo,8,6);R(g,'#f4ecff',5,-13+yo,6,4);R(g,'#7a3b8f',7,-13+yo,1,4)}
+  else if(p==='hurt'){R(g,'#9b6b3a',-14,-2,24,1);var s=Math.floor(t/150)%2;R(g,'#ffd966',-5+s*2,-31,2,2);R(g,'#ffd966',2-s*2,-33,2,2);R(g,'#ffd966',-1,-30,2,2)}
+  else{R(g,'#98a6b8',5,-14+yo,2,5);R(g,'#9b6b3a',7,-34+yo,1,34);R(g,'#e6edf5',7,-37+yo,1,3);R(g,'#e6edf5',6,-35+yo,3,1);if(p==='cheer')R(g,'#98a6b8',-7,-20+yo,2,6)}
+  g.restore();
+}
+function drawSan(g,a,t,dir){
+  var walk=a.walk,leg=walk?(Math.floor(t/120)%2):0,yo=(!walk)?Math.round(Math.sin(t/380+1)):0;
+  if(a.pose==='cheer')yo=-Math.abs(Math.round(Math.sin(t/160)*2));
+  g.save();g.translate(Math.round(a.x),Math.round(a.y));g.scale(dir,1);
+  R(g,'rgba(0,0,0,.35)',-6,0,12,2);
+  R(g,'#5a4630',-3,-4,2,leg?3:4);R(g,'#5a4630',1,-4,2,leg?4:3);
+  R(g,'#5f8f52',-5,-13+yo,10,10);R(g,'#5f8f52',-6,-12+yo,12,8);R(g,'#8a6a3a',-6,-8+yo,12,1);
+  R(g,'#e8b48a',-4,-19+yo,8,6);R(g,'#2a1a3d',-2,-17+yo,1,1);R(g,'#2a1a3d',2,-17+yo,1,1);R(g,'#7a2a2a',-1,-15+yo,3,1);
+  R(g,'#7a5a3a',-6,-21+yo,12,2);R(g,'#8f6b45',-3,-24+yo,6,3);
+  R(g,'#e8b48a',-8,-11+yo,2,5);R(g,'#e8b48a',6,-11+yo,2,5);
+  if(a.pose==='sad'){R(g,'#6ab7ff',2,-16+yo,1,2);R(g,'#6ab7ff',-3,-16+yo,1,2)}
+  g.restore();
+}
+
+/* ---------- props ---------- */
+var PR={};
+PR.laptop=function(g,p,age,t){var x=p.x,y=p.y,v=p.v||'blank';
+  R(g,'#8d95a6',x-14,y-2,28,2);R(g,'#2a2f3d',x-12,y-18,24,16);
+  var bg={blank:'#1f2a44',chat:'#1f2a44',code:'#101820',game:'#2d1b5a',err:'#5a1a24',good:'#143d34',bad:'#3a1a1a'}[v]||'#1f2a44';
+  R(g,bg,x-11,y-17,22,14);
+  if(v==='chat'){R(g,'#4fe3b0',x-9,y-15,10,2);R(g,'#6ab7ff',x-1,y-11,10,2);R(g,'#4fe3b0',x-9,y-7,14,2)}
+  else if(v==='code'){var n=Math.min(6,Math.floor(age/260)+1),cs=['#4fe3b0','#ff8fa3','#ffc857','#6ab7ff'];for(var i=0;i<n;i++)R(g,cs[i%4],x-9+(i%2)*3,y-16+i*2,6+((i*5)%9),1)}
+  else if(v==='game'){R(g,'#ff5d73',x-3,y-16,6,5);R(g,'#4fe3b0',x-9,y-6,4,2);R(g,'#ffc857',x+5,y-6,4,2);R(g,'#fff',x-8,y-9,18,1)}
+  else if(v==='good'){R(g,'#4fe3b0',x-6,y-9,2,2);R(g,'#4fe3b0',x-4,y-7,2,2);R(g,'#4fe3b0',x-2,y-9,2,2);R(g,'#4fe3b0',x,y-11,2,2);R(g,'#4fe3b0',x+2,y-13,2,2)}
+  else if(v==='bad'){var cc=['#ff5d73','#6ab7ff','#ffc857','#4fe3b0'];for(var k=0;k<14;k++){var s=Math.floor(t/120)+k*7;R(g,cc[(s*3+k)%4],x-10+((s*5+k*3)%20),y-16+((s*7+k)%12),2,2)}}
+  else if(v==='err'){ptxt(g,'X',x-1,y-12,'#ff8fa3')}
+};
+PR.tag=function(g,p){var x=p.x,y=p.y,s=p.v,w=s.length*4+7;R(g,p.c||'#ffc857',x-w/2,y-6,w,12);R(g,'#14102b',x-w/2+1,y-5,w-2,10);ptxt(g,s,x-(s.length*4-1)/2,y-2,p.c||'#ffc857')};
+PR.bulb=function(g,p,age,t){var x=p.x,y=p.y;R(g,'#ffd966',x-3,y-8,6,6);R(g,'#ffd966',x-2,y-9,4,1);R(g,'#9aa3b2',x-2,y-2,4,2);if(Math.floor(t/300)%2){R(g,'#fff3b0',x-7,y-6,2,1);R(g,'#fff3b0',x+5,y-6,2,1);R(g,'#fff3b0',x,y-13,1,2)}};
+PR.zip=function(g,p,age){var x=p.x,y=p.y,v=p.v||'closed',d=v==='open'?0:Math.max(0,(520-age)/520)*40;y-=d;
+  R(g,'#e0a53a',x-8,y-12,16,12);R(g,'#b57a1f',x-8,y-12,16,3);
+  for(var i=0;i<6;i++)R(g,i%2?'#fff':'#5a4630',x-1+(i%2),y-12+i*2,1,2);
+  if(v==='open'){R(g,'#b57a1f',x-8,y-18,16,3);R(g,'#f4ecff',x-9,y-34,20,14);R(g,'#c0334d',x-9,y-34,20,3);ptxt(g,'HTML',x-7,y-26,Math.floor(age/250)%2?'#14102b':'#6a2fa8')}};
+PR.bug=function(g,p,age,t){var x=p.x,y=p.y,v=p.v||'live',w=Math.floor(t/150)%2;
+  if(v==='dead'){R(g,'#777',x-3,y-3,6,3);R(g,'#2a1a3d',x-2,y-3,1,1);R(g,'#2a1a3d',x+1,y-3,1,1);return}
+  R(g,'#2a1a3d',x-5,y-3+w,2,1);R(g,'#2a1a3d',x+3,y-3+w,2,1);R(g,'#2a1a3d',x-5,y-1-w,2,1);R(g,'#2a1a3d',x+3,y-1-w,2,1);
+  R(g,'#ff5d73',x-3,y-5,6,4);R(g,'#fff',x-2,y-5,1,1);R(g,'#fff',x+1,y-5,1,1)};
+PR.sparkle=function(g,p,age,t){var x=p.x,y=p.y,s=(Math.floor(t/150)%3);R(g,'#fff3b0',x-s,y,2*s+1,1);R(g,'#fff3b0',x,y-s,1,2*s+1);
+  R(g,'#ffd966',x+12,y-8,1,1+s);R(g,'#ffd966',x-12,y+6,1+s,1);R(g,'#fff',x+9,y+9,2,2)};
+PR.mill=function(g,p,age,t){var x=p.x,y=p.y,evil=p.v==='evil';
+  for(var i=0;i<26;i++){var hw=4+Math.floor(i/6);R(g,'#d9cdb4',x-hw,y-26+i,hw*2,1);R(g,'#b9ab8c',x+hw-2,y-26+i,2,1)}
+  R(g,'#8b3a3a',x-5,y-30,10,4);R(g,'#8b3a3a',x-3,y-33,6,3);R(g,'#5a4630',x-2,y-6,4,6);
+  var cy=y-24,a=RM?0.6:t/(evil?260:900);
+  for(var b=0;b<4;b++){var an=a+b*Math.PI/2;for(var s=2;s<18;s++){var px=x+Math.cos(an)*s,py=cy+Math.sin(an)*s;g.fillStyle=evil?'#ffb3c0':'#f4ecff';g.fillRect(Math.round(px),Math.round(py),s>8?3:2,s>8?3:2)}}
+  R(g,'#5a4630',x-1,cy-1,3,3);
+  if(evil){R(g,'#ff2a4d',x-3,y-18,2,2);R(g,'#ff2a4d',x+1,y-18,2,2);R(g,'#2a0a14',x-3,y-13,6,2);R(g,'#fff',x-2,y-13,1,1);R(g,'#fff',x,y-13,1,1);R(g,'#fff',x+2,y-13,1,1)}};
+PR.studio=function(g,p,age,t){var x=p.x,y=p.y,hl=p.v;
+  R(g,'#0f0a1c',x-78,y-2,156,74);R(g,'#2a2146',x-76,y,152,10);
+  var ic=['#ff5d73','#ffc857','#4fe3b0','#6ab7ff','#ff8fa3'];for(var i=0;i<5;i++)R(g,ic[i],x-72+i*9,y+3,5,5);
+  R(g,'#1d1536',x-76,y+11,34,60);for(var j=0;j<5;j++)R(g,'#4a3a7a',x-72+(j%3)*3,y+15+j*8,20-(j%3)*3,3);
+  R(g,'#24406b',x-41,y+11,78,60);R(g,'#2e7d4f',x-41,y+46,78,25);
+  R(g,'#ffc857',x-15,y+30,16,16);R(g,'#ffdf8a',x-15,y+30,16,3);R(g,'#ff5d73',x+8,y+36,10,10);R(g,'#c9a63a',x-24,y+40,6,6);
+  R(g,'#1d1536',x+38,y+11,38,60);for(var k=0;k<6;k++){R(g,'#4a3a7a',x+41,y+16+k*8,14,3);R(g,'#6a5aa0',x+57,y+16+k*8,16,3)}
+  if(Math.floor(t/350)%2===0&&hl>=0){var r=[[x-77,y+10,36,62],[x-42,y+10,80,62],[x+37,y+10,40,62],[x-77,y-1,154,12]][hl];
+    R(g,'#ffc857',r[0],r[1],r[2],2);R(g,'#ffc857',r[0],r[1]+r[3]-2,r[2],2);R(g,'#ffc857',r[0],r[1],2,r[3]);R(g,'#ffc857',r[0]+r[2]-2,r[1],2,r[3])}};
+PR.stairs=function(g,p,age){var x=p.x,y=p.y,n=Math.min(6,Math.floor(age/180)+1);for(var i=0;i<n;i++){R(g,'#ffc857',x+i*9,y-i*6-4,9,4);R(g,'#b8892f',x+i*9,y-i*6,9,i*6+1>0?2:0)}};
+PR.mount=function(g,p){var x=p.x,y=p.y;for(var r=0;r<62;r++){var hw=Math.round(r*0.95);R(g,r<12?'#f4ecff':'#4a2f6b',x-hw,y-62+r,hw*2,1);R(g,r<12?'#d8cdee':'#3a2455',x+Math.round(hw*0.35),y-62+r,Math.max(1,Math.round(hw*0.65)),1)}};
+PR.clock=function(g,p,age,t){var x=p.x,y=p.y;R(g,'#f4ecff',x-8,y-16,16,16);R(g,'#2a1a3d',x-6,y-14,12,12);var an=RM?1:t/420,cx=x,cy=y-8;
+  for(var s=0;s<6;s++)R(g,'#ffc857',cx+Math.round(Math.cos(an)*s*0.9),cy+Math.round(Math.sin(an)*s*0.9),1,1);R(g,'#ff5d73',cx,cy,1,1);ptxt(g,'10 MIN',x-11,y+3,'#ffc857')};
+PR.flag=function(g,p,age,t){var x=p.x,y=p.y,w=Math.round(Math.sin(t/200));R(g,'#b9a9d8',x,y-14,1,14);R(g,'#ff4d6d',x+1,y-14,8+w,5)};
+
+/* ---------- stage ---------- */
+function Stage(cv){this.cv=cv;cv.width=W;cv.height=H;this.g=cv.getContext('2d');this.g.imageSmoothingEnabled=false;this.bg='field';this.act={don:null,san:null};this.props={};this.fx=null;this.fxT=0;this.last=0;this.vis=true;this.raf=0}
+Stage.prototype.actor=function(n,a){if(!a){this.act[n]=null;return}var c=this.act[n];if(!c)this.act[n]={x:a[0],y:a[1],tx:a[0],ty:a[1],pose:a[2]||'idle',walk:false,dir:n==='don'?1:-1};else{c.tx=a[0];c.ty=a[1];c.pose=a[2]||'idle'}};
+Stage.prototype.setProps=function(p){for(var id in p){var v=p[id];if(v===null){delete this.props[id]}else{var c=this.props[id];if(c&&c.k===v.k)Object.assign(c,v);else{var o={born:performance.now()};Object.assign(o,v);this.props[id]=o}}}};
+Stage.prototype.bgDraw=function(g,t){var b=this.bg;
+  if(b==='room'){R(g,'#2a1d3f',0,0,W,H);R(g,'#1c1230',0,86,W,22);for(var i=0;i<8;i++)R(g,'#33244d',i*26,0,2,86);R(g,'#ffd966',150,14,26,26);R(g,'#2a1d3f',162,14,2,26);R(g,'#2a1d3f',150,26,26,2);R(g,'#6a3f2a',20,70,50,4);R(g,'#6a3f2a',24,74,3,12);R(g,'#6a3f2a',63,74,3,12);return}
+  var bands=b==='night'?['#0e0820','#150b2e','#1c0f3a','#241346']:['#2a1450','#4a1f68','#7a2f7a','#b4476e','#e8805a','#f4b06a'];
+  var n=bands.length;for(var k=0;k<n;k++)R(g,bands[k],0,k*Math.ceil(80/n),W,Math.ceil(80/n)+1);
+  if(b==='night'){for(var s=0;s<26;s++)R(g,s%3?'#cfc6ff':'#fff',(s*53)%W,(s*29)%60,1,1);R(g,'#f4ecff',160,12,10,10);R(g,'#e0d6ff',162,14,6,6)}
+  else{R(g,'#ffe08a',140,60,22,22);R(g,'#ffe9b0',143,63,16,16);for(var s2=0;s2<14;s2++)if(Math.floor(t/500+s2)%5)R(g,'#fff',(s2*47)%W,(s2*13)%30,1,1)}
+  R(g,'#3a1f55',0,70,70,16);R(g,'#3a1f55',20,64,40,10);R(g,'#2f1a48',100,72,92,14);R(g,'#2f1a48',130,66,50,10);
+  R(g,'#2d1b3d',0,86,W,22);R(g,'#3f2a52',0,86,W,2);for(var x=4;x<W;x+=11)R(g,'#4a8a5a',x,84,1,3)};
+Stage.prototype.frame=function(now){var g=this.g,dt=Math.min(60,now-(this.last||now));this.last=now;
+  var ox=0,oy=0;if(this.fx==='shake'&&now<this.fxT){ox=Math.round((Math.random()-.5)*4);oy=Math.round((Math.random()-.5)*3)}
+  g.save();g.translate(ox,oy);this.bgDraw(g,now);
+  var list=[],id;for(id in this.props){var p=this.props[id];list.push({y:p.z!=null?p.z:p.y,d:'p',o:p})}
+  var nm;for(nm in this.act){var a=this.act[nm];if(!a)continue;var dx=a.tx-a.x,dy=a.ty-a.y;a.walk=Math.abs(dx)>1.5||Math.abs(dy)>1.5;var k=Math.min(1,dt/(RM?1:200));a.x+=dx*k;a.y+=dy*k;if(dx>2)a.dir=1;else if(dx<-2)a.dir=-1;list.push({y:a.y+(nm==='don'?0.2:0),d:nm,o:a})}
+  list.sort(function(m,n){return m.y-n.y});
+  for(var i=0;i<list.length;i++){var e=list[i];if(e.d==='p'){var pr=e.o,age=now-pr.born,kk=Math.min(1,age/260);g.save();g.globalAlpha=kk;g.translate(0,Math.round((1-kk)*-8));PR[pr.k]&&PR[pr.k](g,pr,age,now);g.restore()}
+    else if(e.d==='don')drawDon(g,e.o,now,e.o.dir);else drawSan(g,e.o,now,e.o.dir)}
+  g.restore();
+  if(this.fx==='flash'&&now<this.fxT){g.globalAlpha=Math.max(0,(this.fxT-now)/300);R(g,'#fff',0,0,W,H);g.globalAlpha=1}};
+Stage.prototype.start=function(){var me=this;if(this.raf)return;var loop=function(now){me.frame(now);me.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop)};
+Stage.prototype.stop=function(){cancelAnimationFrame(this.raf);this.raf=0};
+
+/* ---------- clips ---------- */
+var D='D',S='S';
+var CLIPS={
+intro:{t:'ภารกิจใหญ่: เริ่มสร้างเกมกับ AI',d:'ภาพรวม 4 เครื่องมือและกฎข้อแรก',b:[
+ {w:D,x:'สวัสดี! วันนี้เราจะมาดูวิธีสร้างเกมด้วยความช่วยเหลือของ AI กัน',bg:'field',don:[70,92,'cheer'],san:[125,92,'idle'],p:{m:{k:'mill',x:168,y:92,v:'calm'}}},
+ {w:S,x:'แต่ AI ไม่ได้ทำให้ทุกอย่างนะ มันเป็นแค่โปรแกรมแชตที่ช่วยเราได้เยอะมาก',don:[70,92,'idle']},
+ {w:D,x:'จำไว้ว่า AI คือเครื่องมือ ส่วนคนที่ตัดสินใจว่าจะทำอะไร คือเรา',don:[70,92,'charge']},
+ {w:S,x:'แล้วต้องใช้เครื่องมืออะไรบ้างล่ะ?',don:[70,92,'idle']},
+ {w:D,x:'เริ่มจาก GPT ช่วยคิดคำสั่งและหาข้อมูล',p:{t1:{k:'tag',x:30,y:20,v:'GPT',c:'#4fe3b0'}}},
+ {w:D,x:'Claude ช่วยเขียนโค้ด แล้วแพ็กเป็นไฟล์ ZIP',p:{t2:{k:'tag',x:72,y:20,v:'CODE',c:'#ffc857'}}},
+ {w:D,x:'Gemini ช่วยแต่งเพลงและสร้างภาพ ส่วน Flow ช่วยทำวิดีโอ',p:{t3:{k:'tag',x:114,y:20,v:'MUSIC',c:'#6ab7ff'},t4:{k:'tag',x:158,y:20,v:'FLOW',c:'#ff8fa3'}}},
+ {w:S,x:'แล้วเกมจะเสร็จเองเลยไหม?'},
+ {w:D,x:'ไม่เลย! ดาเมจบอส เลือดยูนิต สกิล อีเวนต์ เราต้องเลือกเองทั้งหมด นี่คือหัวใจของการเป็นผู้สร้างเกม',don:[70,92,'cheer'],p:{b:{k:'bulb',x:70,y:56},s:{k:'sparkle',x:100,y:50}}}
+]},
+prompt:{t:'คำสั่งดี = ผลดี',d:'ทำไมพรอมต์ต้องชัดเจน',b:[
+ {w:S,x:'ฉันลองสั่ง AI ว่า ‘ทำเกมให้หน่อย’',bg:'room',don:[150,92,'idle'],san:[55,92,'idle'],p:{l:{k:'laptop',x:100,y:92,v:'blank'}}},
+ {w:S,x:'ได้ผลลัพธ์งง ๆ มาเลย...',san:[55,92,'sad'],p:{l:{k:'laptop',x:100,y:92,v:'bad'}}},
+ {w:D,x:'เพราะคำสั่งไม่ชัด AI อ่านใจเราไม่ได้ ต้องบอกให้ชัด: แนวเกม ธีม กติกา และตัวเลข',don:[150,92,'cheer'],p:{b:{k:'bulb',x:150,y:60}}},
+ {w:D,x:'เช่น ‘เกมเทิร์นเบสบนเว็บ ทีม 3 ตัวสู้บอส 1 ตัว บอสเลือด 1500’',don:[150,92,'idle'],p:{b:null,l:{k:'laptop',x:100,y:92,v:'chat'}}},
+ {w:S,x:'ได้ตรงใจขึ้นเยอะเลย!',san:[55,92,'cheer'],p:{l:{k:'laptop',x:100,y:92,v:'good'},s:{k:'sparkle',x:100,y:60}}},
+ {w:D,x:'ยิ่งเรารู้ว่าเกมประกอบด้วยอะไร ก็ยิ่งสั่งได้แม่น นี่คือเหตุผลที่ต้องเรียนก่อนลงมือ',don:[150,92,'cheer'],san:[55,92,'idle']}
+]},
+zip:{t:'โค้ด → ZIP → เล่นเกม',d:'ขั้นตอนตั้งแต่ขอ Claude จนเปิดเกมได้',b:[
+ {w:D,x:'ขั้นแรก ขอให้ Claude เขียนเกมให้ครบ แล้วบอกว่า ‘แพ็กเป็น ZIP ให้ดาวน์โหลด’',bg:'room',don:[140,92,'idle'],san:[50,92,'idle'],p:{l:{k:'laptop',x:96,y:92,v:'chat'}}},
+ {w:S,x:'โค้ดเต็มหน้าจอเลย!',p:{l:{k:'laptop',x:96,y:92,v:'code'}}},
+ {w:D,x:'นี่คือไฟล์ ZIP เหมือนกล่องที่ยังปิดอยู่',p:{z:{k:'zip',x:96,y:70,v:'closed'}}},
+ {w:D,x:'ดาวน์โหลดแล้วต้อง ‘แตก ZIP’ (Extract) เป็นโฟลเดอร์ก่อน อย่าเปิดทั้งที่ยังอยู่ใน ZIP',don:[140,92,'cheer'],p:{z:{k:'zip',x:96,y:70,v:'open'}}},
+ {w:S,x:'แล้วเปิดไฟล์ไหนล่ะ?',don:[140,92,'idle']},
+ {w:D,x:'เปิดไฟล์ชื่อ index.html ดับเบิลคลิกแล้วเกมจะเปิดในเบราว์เซอร์',p:{z:null,l:{k:'laptop',x:96,y:92,v:'game'}}},
+ {w:S,x:'เล่นได้แล้ว! ถ้าเจอบั๊ก ก็กลับไปบอก Claude ว่าเจออะไร',san:[50,92,'cheer'],p:{s:{k:'sparkle',x:96,y:60}}},
+ {w:D,x:'จำไว้ว่า Claude มีโควตาต่อวัน อย่าเปลืองกับเรื่องเล็ก คิดให้ชัดก่อนแล้วค่อยสั่ง',don:[140,92,'cheer'],p:{s:null}}
+]},
+bug:{t:'ศึกกังหันลมบั๊ก',d:'ทำไมการเรียนโค้ดคือพลังของเรา',b:[
+ {w:D,x:'ดูนั่นสิ มีบั๊กอยู่ตรงนั้น ลองไปแก้กัน!',bg:'field',don:[40,92,'charge'],san:[85,92,'idle'],p:{m:{k:'mill',x:160,y:92,v:'evil'}}},
+ {w:S,x:'นั่นคือบั๊ก (ข้อผิดพลาดในเกม) นะ แต่เรายังไม่รู้ว่าเกิดจากอะไร',p:{g:{k:'bug',x:130,y:92,v:'live'}}},
+ {w:D,x:'ลุยเลย!',don:[120,92,'charge']},
+ {w:D,x:'โอ๊ย แก้ไม่ได้ เพราะเราไม่เข้าใจว่าบั๊กนี้คืออะไร',don:[40,92,'hurt'],fx:'flash'},
+ {w:S,x:'AI เขียนโค้ดผิดได้นะ ถ้าอ่านโค้ดไม่ออก ก็บอก AI ไม่ถูกว่าผิดตรงไหน',san:[85,92,'idle']},
+ {w:D,x:'จริงด้วย งั้นเรามาเรียนพื้นฐานก่อน',don:[40,92,'read']},
+ {w:D,x:'ตัวแปรคือกล่องเก็บค่า if คือ ‘ถ้า…ก็…’ loop คือการทำซ้ำ แค่นี้ก็เริ่มได้แล้ว',p:{s:{k:'sparkle',x:55,y:66}}},
+ {w:D,x:'เข้าใจแล้ว! พอรู้ว่าบั๊กคืออะไร ก็แก้ได้',don:[120,92,'charge'],p:{s:null,g:{k:'bug',x:130,y:92,v:'dead'},m:{k:'mill',x:160,y:92,v:'calm'}},fx:'shake'},
+ {w:S,x:'เรียนก่อนทำไม่ได้ช้านะ แต่ช่วยให้ไม่ต้องพังซ้ำ ๆ',don:[110,92,'cheer'],p:{s:{k:'sparkle',x:150,y:58}}}
+]},
+studio:{t:'ทัวร์หน้าจอ Roblox Studio',d:'รู้จัก 4 ส่วนหลัก',b:[
+ {w:D,x:'นี่คือ Roblox Studio โปรแกรมที่ใช้สร้างแมพ',bg:'room',don:[30,106,'cheer'],san:[166,106,'idle'],p:{st:{k:'studio',x:96,y:8,v:-1,z:50}}},
+ {w:D,x:'ด้านซ้ายคือ Explorer รายการของทุกชิ้นในโลกของเรา',don:[30,106,'idle'],p:{st:{k:'studio',x:96,y:8,v:0,z:50}}},
+ {w:D,x:'ตรงกลางคือ Viewport ฉากที่เรากำลังสร้าง',p:{st:{k:'studio',x:96,y:8,v:1,z:50}}},
+ {w:D,x:'ด้านขวาคือ Properties ใช้ปรับสี ขนาด และวัสดุ',p:{st:{k:'studio',x:96,y:8,v:2,z:50}}},
+ {w:D,x:'ด้านบนคือแถบเครื่องมือ ใช้ย้าย ย่อขยาย หมุน และสร้าง Part',p:{st:{k:'studio',x:96,y:8,v:3,z:50}}},
+ {w:S,x:'ถ้าจะทำแมพสนามรบเกมเทิร์น ต้องเริ่มยังไงนะ?',p:{st:{k:'studio',x:96,y:8,v:-1,z:50}}},
+ {w:D,x:'เริ่มจาก Part ก้อนเดียว แล้วต่อเป็นโมเดล ยิ่งสร้างด้วยมือตัวเอง ยิ่งเป็นตัวตนของเรา AI ช่วยได้แค่ไอเดียกับภาพอ้างอิง',don:[30,106,'cheer'],p:{s:{k:'sparkle',x:150,y:30,z:60}}}
+]},
+step:{t:'ก้าวแรก 10 นาที',d:'สำหรับคนที่รู้สึกว่าเริ่มยาก',b:[
+ {w:S,x:'การทำเกมทั้งเกมดูใหญ่มาก ไม่กล้าเริ่มเลย...',bg:'field',don:[45,92,'idle'],san:[85,92,'sad'],p:{mt:{k:'mount',x:150,y:92}}},
+ {w:D,x:'เข้าใจ ใหญ่แบบนั้นใครก็กลัว แต่ไม่ต้องทำทีเดียวให้เสร็จ'},
+ {w:D,x:'แบ่งเป็นขั้นเล็ก ๆ ขั้นละ 10 นาที',don:[45,92,'cheer'],p:{sr:{k:'stairs',x:112,y:92}}},
+ {w:D,x:'วันนี้ทำขั้นเดียวพอ: ติดตั้งโปรแกรม แล้วหยุดได้เลย',don:[45,92,'idle'],p:{ck:{k:'clock',x:60,y:50}}},
+ {w:S,x:'แค่นั้นเองเหรอ?',san:[85,92,'idle']},
+ {w:D,x:'ใช่ แค่นั้น พรุ่งนี้ค่อยทำขั้นต่อไป ใครเริ่มก่อนก็ได้เปรียบ แม้จะเริ่มเล็กที่สุด',don:[45,92,'cheer'],san:[85,92,'cheer'],p:{fl:{k:'flag',x:178,y:30},s:{k:'sparkle',x:150,y:40}}}
+]}
+};
+var ORDER=['intro','prompt','zip','bug','studio','step'];
+
+/* ---------- player ---------- */
+var th=document.getElementById('th'),tc=document.getElementById('tc'),tS=null,cur=null,bi=0,playing=false,tmr=0,typ=0;
+function applyBeat(st,b){if(b.bg)st.bg=b.bg;if('don' in b)st.actor('don',b.don);if('san' in b)st.actor('san',b.san);if(b.p)st.setProps(b.p);if(b.fx){st.fx=b.fx;st.fxT=performance.now()+(b.fx==='flash'?300:450)}}
+function replayTo(st,clip,n){st.act={don:null,san:null};st.props={};st.bg='field';for(var i=0;i<=n;i++)applyBeat(st,clip.b[i]);var id,a;for(id in st.props)st.props[id].born=performance.now()-2000;for(var k in st.act){a=st.act[k];if(a){a.x=a.tx;a.y=a.ty}}}
+function say(b){var el=document.getElementById('bub');el.className=b.w==='S'?'S':'';document.getElementById('bw').textContent=b.w==='S'?'ซานโช':'ดอน';var p=document.getElementById('bt');clearInterval(typ);
+  if(RM){p.textContent=b.x;return}p.textContent='';var i=0;typ=setInterval(function(){i+=2;p.textContent=b.x.slice(0,i);if(i>=b.x.length)clearInterval(typ)},28)}
+function dots(){var d=document.getElementById('dots');d.innerHTML='';cur.b.forEach(function(_,i){var e=document.createElement('i');e.className=(i<=bi?'on ':'')+(i===bi?'cur':'');e.onclick=function(){go(i,false)};d.appendChild(e)})}
+function go(i,fromTimer){clearTimeout(tmr);if(i<0)i=0;if(i>=cur.b.length){playing=false;document.getElementById('bPlay').textContent='↺ ดูซ้ำ';return}
+  var forward=i===bi+1;bi=i;if(forward)applyBeat(tS,cur.b[i]);else replayTo(tS,cur,i);
+  say(cur.b[i]);dots();document.getElementById('bPlay').textContent=playing?'⏸ หยุด':'▶ เล่น';
+  if(playing&&!RM){tmr=setTimeout(function(){go(bi+1,true)},Math.min(7500,2200+cur.b[i].x.length*85))}}
+function openClip(id){cur=CLIPS[id];if(!cur)return;th.classList.add('on');document.body.style.overflow='hidden';document.getElementById('thT').textContent=cur.t;
+  if(!tS)tS=new Stage(tc);tS.start();bi=-1;playing=!RM;tS.act={don:null,san:null};tS.props={};go(0,false);document.getElementById('thX').focus()}
+function closeClip(){clearTimeout(tmr);clearInterval(typ);if(tS)tS.stop();th.classList.remove('on');document.body.style.overflow='';playing=false}
+document.getElementById('thX').onclick=closeClip;
+th.addEventListener('click',function(e){if(e.target===th)closeClip()});
+document.addEventListener('keydown',function(e){if(!th.classList.contains('on'))return;if(e.key==='Escape')closeClip();else if(e.key==='ArrowRight')go(bi+1,false);else if(e.key==='ArrowLeft')go(bi-1,false)});
+document.getElementById('bNext').onclick=function(){playing=false;go(bi+1,false)};
+document.getElementById('bPrev').onclick=function(){playing=false;go(bi-1,false)};
+document.getElementById('bPlay').onclick=function(){if(bi>=cur.b.length-1&&!playing){playing=true;go(0,false);return}playing=!playing;if(playing)go(bi+1>=cur.b.length?0:bi,false);else{clearTimeout(tmr);this.textContent='▶ เล่น'}};
+document.querySelectorAll('[data-clip]').forEach(function(b){b.addEventListener('click',function(){openClip(b.getAttribute('data-clip'))})});
+
+/* thumbnails */
+var tw=document.getElementById('thumbs');
+ORDER.forEach(function(id,n){var c=CLIPS[id],bt=document.createElement('button');bt.className='th';bt.innerHTML='<canvas></canvas><div><b></b><span class="sm mute"></span></div>';
+  bt.querySelector('b').textContent=(n+1)+'. '+c.t;bt.querySelector('span').textContent=c.d+' · '+c.b.length+' ฉาก';
+  var cv=bt.querySelector('canvas'),st=new Stage(cv);replayTo(st,c,Math.min(c.b.length-1,Math.max(1,Math.floor(c.b.length/2))));st.frame(performance.now()+3000);
+  bt.onclick=function(){openClip(id)};tw.appendChild(bt)});
+
+/* hero */
+var hc=document.getElementById('hero'),hs=new Stage(hc);hs.bg='field';hs.actor('don',[62,92,'idle']);hs.actor('san',[118,92,'idle']);hs.setProps({m:{k:'mill',x:166,y:92,v:'calm'},s:{k:'sparkle',x:28,y:30}});
+for(var q in hs.props)hs.props[q].born=performance.now()-2000;
+if(RM){hs.frame(performance.now()+3000)}else{
+  try{new IntersectionObserver(function(en){en.forEach(function(e){e.isIntersecting?hs.start():hs.stop()})}).observe(hc)}catch(e){hs.start()}}
+var QS=['เริ่มทีละก้าวเล็ก ๆ ก็พอ เกมของคุณรออยู่!','AI คือเครื่องมือ คนตัดสินใจคือเรา','บั๊กไม่น่ากลัว แค่ยังไม่รู้จักมันเท่านั้น'],qi=0,qe=document.getElementById('quote');
+function nextQ(){var s=QS[qi++%QS.length];if(RM){qe.textContent=''+s;return}var i=0;qe.textContent='';var h=setInterval(function(){i++;qe.textContent=''+s.slice(0,i);if(i>=s.length)clearInterval(h)},40)}
+nextQ();if(!RM)setInterval(nextQ,6500);
+
+/* calculator */
+function calc(){var v=function(i){return +document.getElementById(i).value},bh=v('bhp'),pd=v('pdm'),ph=v('php'),bd=v('bdm');
+  document.getElementById('o1').textContent=bh;document.getElementById('o2').textContent=pd;document.getElementById('o3').textContent=ph;document.getElementById('o4').textContent=bd;
+  var tk=Math.ceil(bh/pd),ts=Math.ceil(ph/bd);document.getElementById('tk').textContent=tk;document.getElementById('ts').textContent=ts;
+  var m=Math.max(tk,ts,1);document.getElementById('bk').style.width=(tk/m*100)+'%';document.getElementById('bs').style.width=(ts/m*100)+'%';document.getElementById('bsw').className='bar'+(ts>=tk?' ok':'');
+  var r=ts/tk,vd,note;
+  if(ts<tk){vd='❌ ทีมเราล้มก่อนบอส (แพ้)';note='ถ้านี่คือบอสด่านแรก คนเล่นอาจท้อ ถ้าเป็นบอสลับสุดโหด ก็อาจเป็นความตั้งใจของเรา ใครเป็นคนตัดสินว่าแบบไหนใช่? เรานี่แหละ'}
+  else if(r<1.3){vd='🔥 สูสีมาก ลุ้นสุดตัว';note='ชนะแบบเฉียดฉิว เหมาะกับบอสสำคัญ แต่ถ้าเล่นซ้ำหลายรอบอาจเหนื่อย เราต้องลองเล่นเองเพื่อรู้สึก'}
+  else if(r<2.2){vd='🙂 ชนะได้แบบสบาย ๆ พอมีลุ้น';note='ระดับกำลังดีสำหรับด่านทั่วไป แต่ ‘พอดี’ ของเกมเรา ต้องให้เพื่อนลองเล่นแล้วฟังความรู้สึก'}
+  else{vd='😴 ง่ายเกินไป บอสแทบไม่มีพิษสง';note='ถ้าอยากให้ตึงมือขึ้น ลองลดเลือดทีมหรือเพิ่มพลังโจมตีบอส การตัดสินใจนี้เป็นของเรา'}
+  document.getElementById('vd').textContent=vd;document.getElementById('vd2').textContent=note}
+['bhp','pdm','php','bdm'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+
+/* quiz */
+document.querySelectorAll('.q').forEach(function(q){var ans=q.getAttribute('data-ans');q.querySelectorAll('button').forEach(function(b){b.onclick=function(){q.querySelectorAll('button').forEach(function(x){x.classList.remove('ok','no')});var ok=b.getAttribute('data-i')===ans;b.classList.add(ok?'ok':'no');q.querySelector('.fb').textContent=(ok?'✅ ':'❌ ')+b.getAttribute('data-fb')}})});
+
+/* copy */
+document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){var pre=b.parentNode.querySelector('pre'),txt=pre.textContent;
+  var done=function(){b.textContent='คัดลอกแล้ว ✓';setTimeout(function(){b.textContent='คัดลอก'},1500)};
+  var fb=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='เลือกข้อความแล้ว'};
+  try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}}});
+
+/* youtube search links */
+document.querySelectorAll('[data-yt]').forEach(function(a){a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(a.getAttribute('data-yt'))});
+
+/* checklists */
+var LISTS={A:['วาดเอกสารตัวละคร 1 ตัว (หน้าตรง ข้าง หลัง + อารมณ์ 3 แบบ)','เขียนไอเดียเกมสั้น ๆ 1 หน้า: ใครสู้กับใคร เพราะอะไร','ร่างหน้าจอเกม (ปุ่ม แถบเลือด เมนู) บนกระดาษ','ลองถาม GPT ให้อธิบายศัพท์ 10 คำแรกในหน้านี้','ตั้งเป้าหมายซื้อคอมพิวเตอร์ แล้วเช็กสเปกขั้นต่ำจากเว็บทางการ'],
+B:['วันที่ 1: สมัครบัญชีและติดตั้ง Roblox Studio แล้วหยุดแค่นั้น','วันที่ 2: เปิดโปรแกรม วาง Part 1 ก้อน เปลี่ยนสีให้ได้','วันที่ 3: ประกอบ Part หลายก้อนเป็นอาคาร 1 หลัง','วันที่ 4: ทำตามบทเรียนทางการหนึ่งบท','วันที่ 5: เขียนสคริปต์แรก (ให้ AI อธิบายทีละบรรทัด)','วันที่ 6: บอกเพื่อนว่าทำอะไรได้แล้ว แล้วชวนมาดู']};
+var store={};try{store=JSON.parse(localStorage.getItem('ql_prog')||'{}')}catch(e){}
+document.querySelectorAll('.check').forEach(function(ul){var k=ul.getAttribute('data-k'),arr=LISTS[k];
+  function upd(){var n=0;ul.querySelectorAll('input').forEach(function(i){if(i.checked)n++});document.getElementById('p'+k).style.width=(n/arr.length*100)+'%'}
+  arr.forEach(function(t,i){var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!store[k+i];
+    cb.onchange=function(){store[k+i]=cb.checked;try{localStorage.setItem('ql_prog',JSON.stringify(store))}catch(e){}upd()};
+    lb.appendChild(cb);var sp=document.createElement('span');sp.textContent=t;lb.appendChild(sp);li.appendChild(lb);ul.appendChild(li)});upd()});
+
+/* ---------- exam ---------- */
+var QZ=[
+/* ---- กฎข้อแรก ---- */
+{t:"rule",k:"s",q:"เพื่อนบอกว่า ‘ให้ AI ตัดสินความยากของบอสไปเลย เพราะมันฉลาดกว่าเรา’ ข้อไหนอธิบายได้ดีที่สุดว่าทำไมไม่ควรทำแบบนั้น?",
+ o:[["AI ไม่ได้เล่นเกมและรู้สึกแทนเราไม่ได้ ความสนุกต้องให้คนลองเล่นแล้วตัดสิน",1,""],
+    ["เพราะ AI คำนวณตัวเลขเลือดและดาเมจไม่เป็นเลย จึงให้ตัวเลขที่ใช้งานในเกมได้ไม่ถูกต้อง",0,"AI คำนวณตัวเลขได้ ปัญหาไม่ใช่เรื่องการคำนวณ แต่คือเรื่อง ‘ความรู้สึกสนุก’ ที่ต้องมีคนลองเล่นแล้วบอกว่ารู้สึกอย่างไร"],
+    ["เพราะกฎของ Roblox ห้ามให้ AI เป็นคนตั้งค่าตัวเลขของเกมโดยเด็ดขาด",0,"ไม่ใช่เรื่องกฎ เหตุผลจริงคือ AI ไม่ได้เล่นเกมและรู้สึกแทนเราไม่ได้ จึงต้องเป็นคนที่ลองเล่นเป็นคนปรับ"],
+    ["เพราะ AI ตอบได้แค่ภาษาอังกฤษ ทำให้สื่อสารเรื่องความยากกับเราไม่ได้",0,"AI ใช้ภาษาไทยได้ ปัญหาอยู่ที่ความรู้สึกสนุกที่ AI ไม่ได้สัมผัสเอง"],
+    ["ไม่มีปัญหาอะไร ให้ AI ตัดสินได้เลย แล้วไม่ต้องกลับมาแก้อีก",0,"ถ้าไม่ลองเล่นและปรับเอง เกมมักไม่ตรงกับสิ่งที่เราตั้งใจ ผู้สร้างต้องเป็นคนตัดสินสุดท้ายเสมอ"]],
+ e:"AI ช่วยคำนวณและเสนอไอเดียได้ แต่ ‘ความสนุก’ เป็นความรู้สึกที่ต้องมีคนลองเล่นแล้วเลือกเอง"},
+{t:"rule",k:"m",q:"ในเครื่องมือลองปรับตัวเลข ตั้งค่า: เลือดบอส 1500, พลังโจมตีทีม 180 ต่อตา, เลือดทีม 900, พลังโจมตีบอส 200 ต่อตา เลือก ‘ทุกข้อ’ ที่ถูกต้อง",
+ o:[["ทีมเราต้องใช้ 9 ตาเพื่อล้มบอส (1500 ÷ 180 ≈ 8.3 ปัดขึ้นเป็น 9)",1,""],
+    ["ทีมเรารอดได้ 5 ตาก่อนล้ม (900 ÷ 200 = 4.5 ปัดขึ้นเป็น 5)",1,""],
+    ["ทีมเราแพ้ เพราะล้มก่อนที่จะล้มบอสได้",1,""],
+    ["ทีมเราชนะแบบสบาย ๆ เพราะตีบอสได้แรงกว่าที่บอสตีเรา",0,"ต้องดูทั้งเลือดและดาเมจ ทีมต้องใช้ 9 ตาล้มบอส แต่รอดแค่ 5 ตา จึงแพ้"],
+    ["ถ้าเพิ่มเลือดบอสเป็น 3000 ทีมเราจะชนะง่ายขึ้น",0,"เลือดบอสมากขึ้นหมายถึงต้องใช้ตามากขึ้นเพื่อล้มบอส ยิ่งแพ้ง่ายขึ้น"]],
+ e:"ต้องเทียบ ‘ตาที่ใช้ล้มบอส’ กับ ‘ตาที่ทีมรอดได้’ ตัวเลขทั้งสองฝั่งเป็นของที่เราเลือกเอง"},
+{t:"rule",k:"s",q:"ข้อไหนที่ ‘ไม่ใช่’ สิ่งที่หน้านี้บอกว่าเราต้องเป็นคนกำหนดเองในเกม?",
+ o:[["ไฟล์ ZIP ควรบีบอัดให้เหลือกี่เปอร์เซ็นต์",1,""],
+    ["พลังโจมตีของบอสในแต่ละตา",0,"ดาเมจบอสเป็นสิ่งที่เราต้องกำหนดเองและปรับให้ ‘ตึงมือแต่ชนะได้’"],
+    ["สกิลแต่ละตัวมีต้นทุนและคูลดาวน์เท่าไร",0,"สกิลและต้นทุนเป็นเรื่องที่ผู้ออกแบบต้องเลือกเอง"],
+    ["เหตุการณ์สุ่มและรางวัลที่จะเกิดขึ้นระหว่างเล่น",0,"อีเวนต์และรางวัลสร้างจังหวะตื่นเต้นของเกม เป็นสิ่งที่เราตัดสินใจ"],
+    ["เนื้อเรื่อง ว่าใครสู้กับใครและเพราะอะไร",0,"เนื้อเรื่องและตัวละครเป็นของผู้สร้างทั้งหมด"]],
+ e:"การบีบอัด ZIP เป็นเรื่องทางเทคนิคของไฟล์ ไม่ใช่การออกแบบเกม ส่วนข้ออื่นคือ ‘การตัดสินใจของผู้สร้าง’"},
+{t:"rule",k:"s",q:"บอสด่านแรกเลือดน้อยจนตายภายใน 1 ตา เพื่อนที่ลองเล่นบอกว่า ‘น่าเบื่อมาก’ ใครควรเป็นคนตัดสินใจว่าจะปรับอย่างไร?",
+ o:[["เราในฐานะผู้สร้าง โดยฟังความรู้สึกของคนที่ลองเล่นประกอบ",1,""],
+    ["AI เพราะมันรู้ว่าเกมที่ดีต้องมีค่าตัวเลขเท่าไรอยู่แล้ว",0,"AI เสนอแนวทางได้ แต่ไม่มีค่ากลางที่ใช้ได้กับทุกเกม เราต้องเลือกตามเกมและคนเล่นของเรา"],
+    ["คนที่ลองเล่นต้องไปแก้โค้ดเอง เพราะเป็นคนเจอปัญหา",0,"คนเล่นแค่บอกความรู้สึก คนที่ตัดสินใจและแก้คือผู้สร้าง"],
+    ["ไม่ต้องปรับ เพราะเดี๋ยวเกมจะสนุกขึ้นเองเมื่อมีด่านถัดไป",0,"ถ้าด่านแรกน่าเบื่อ คนอาจเลิกเล่นก่อนไปถึงด่านถัดไป ต้องปรับ"],
+    ["ให้ GPT โหวตกับ Claude แล้วเลือกตามเสียงข้างมาก",0,"AI ทั้งสองตัวไม่ได้เล่นเกมของเรา ไม่ควรใช้โหวตแทนความรู้สึกของคนเล่น"]],
+ e:"ผู้สร้างคือคนตัดสินสุดท้ายเสมอ AI เป็นเครื่องมือช่วยเสนอและคำนวณ"},
+/* ---- 4 เครื่องมือ ---- */
+{t:"tools",k:"m",q:"เลือก ‘ทุกข้อ’ ที่จับคู่งานกับเครื่องมือได้ถูกต้องตามแผนในหน้านี้",
+ o:[["คิดพรอมต์และหาข้อมูล → GPT",1,""],
+    ["เขียนโค้ดแล้วแพ็กเป็น ZIP → Claude",1,""],
+    ["ทำวิดีโอด้วย AI → Google Flow",1,""],
+    ["แต่งเพลงประกอบเกม → Claude",0,"ในแผนของเรา เพลงและภาพให้ Gemini ส่วน Claude ใช้เขียนโค้ดเป็นหลัก"],
+    ["แพ็กไฟล์ ZIP ของเกม → Google Flow",0,"Flow ทำวิดีโอ ส่วนการเขียนโค้ดและแพ็ก ZIP เป็นงานของ Claude"]],
+ e:"GPT = คิดและหาข้อมูล · Claude = โค้ด/ZIP · Gemini = เพลงและภาพ · Flow = วิดีโอ"},
+{t:"tools",k:"s",q:"วันนี้ใช้โควตา Claude หมดตอนกำลังแก้บั๊ก ครั้งหน้าควรทำอย่างไรให้ดีที่สุด?",
+ o:[["เตรียมไอเดียและตัวเลขให้ชัดก่อนสั่ง และเก็บคำถามเล็ก ๆ ไปถามที่อื่น",1,""],
+    ["สั่งสั้น ๆ ซ้ำหลายรอบ จนกว่าผลลัพธ์จะถูกใจ โดยไม่ต้องเตรียมรายละเอียดอะไรก่อน",0,"ยิ่งสั่งซ้ำยิ่งเปลืองโควตา คำสั่งที่ชัดตั้งแต่แรกประหยัดกว่า"],
+    ["สมัครบัญชีใหม่ไปเรื่อย ๆ เพื่อเอาโควตาเพิ่ม",0,"ไม่ใช่แนวทางที่หน้านี้แนะนำ และอาจขัดกับข้อกำหนดของบริการ ควรเตรียมให้ชัดแล้วใช้ให้คุ้มแทน"],
+    ["ส่งคำสั่งเดียวกันให้ AI ทุกตัวพร้อมกัน แล้วเลือกอันที่ดีที่สุด",0,"แต่ละเครื่องมือถนัดงานต่างกัน และยังเสียเวลาโดยไม่ได้ทำให้คำสั่งชัดขึ้น"],
+    ["ไม่ต้องเตรียมอะไรเลย เพราะรอวันใหม่โควตาก็กลับมา และสั่งใหม่ได้เหมือนเดิมทุกอย่าง",0,"รอได้ แต่ถ้าคำสั่งไม่ชัดก็จะเปลืองโควตาซ้ำอีกในวันใหม่"]],
+ e:"โควตามีจำกัด การเตรียมคำสั่งให้ชัดก่อนสั่ง คือวิธีที่ใช้คุ้มที่สุด"},
+{t:"tools",k:"s",q:"ข้อไหนตรงกับข้อมูลเรื่องการสร้างเพลงในแอป Gemini ที่หน้านี้ระบุไว้ (ตามที่ค้นตอนเขียน)?",
+ o:[["ยาวประมาณ 30 วินาที อายุ 18 ปีขึ้นไป และตอนเปิดตัวยังไม่มีภาษาไทยในรายชื่อภาษา",1,""],
+    ["เพลงยาวได้ถึง 10 นาที และรองรับภาษาไทยเต็มรูปแบบตั้งแต่วันแรกที่เปิดให้ใช้ทั่วโลก",0,"ข้อมูลที่ค้นไว้บอกว่าประมาณ 30 วินาที และรายชื่อภาษาตอนเปิดตัวยังไม่มีไทย"],
+    ["ใช้ได้ทุกอายุ และไม่มีลายน้ำหรือการระบุใด ๆ ว่าเป็นเพลงที่ AI สร้างขึ้นมา",0,"ต้องอายุ 18 ปีขึ้นไป และเพลงที่สร้างมีลายน้ำ SynthID"],
+    ["สร้างได้เฉพาะเพลงบรรเลง ไม่มีเสียงร้องเลย",0,"ข้อมูลบอกว่าสร้างเนื้อเพลงให้เองจากพรอมต์ได้ และเลือกเป็นเพลงบรรเลงก็ได้"],
+    ["ต้องจ่ายเงินทุกเพลงที่สร้างเสมอ ไม่มีโควตาฟรีเลย",0,"หน้านี้ไม่ได้ระบุแบบนั้น ประกาศทางการบอกว่าแพ็กเกจสูงขึ้นได้ลิมิตมากขึ้น ควรเช็กหน้าทางการล่าสุด"]],
+ e:"ข้อมูลอาจเปลี่ยนได้ จึงต้องเช็กหน้าทางการล่าสุดก่อนใช้งานจริง"},
+{t:"tools",k:"s",q:"ข้อไหนคือพรอมต์ที่ ‘ชัด’ ที่สุดสำหรับสั่งให้ AI ทำเกม?",
+ o:[["ทำเกมเทิร์นเบส index.html ไฟล์เดียว ทีม 3 ตัวสู้บอส 1 ตัว บอสเลือด 1500 แล้วแพ็ก ZIP",1,""],
+    ["ช่วยทำเกมเทิร์นเบสที่สนุก ๆ และยากกำลังดีให้หน่อย ให้ออกมาดูโปรที่สุดเท่าที่ AI จะทำได้",0,"คำว่า ‘สนุก’ ‘ยากกำลังดี’ ‘ดูโปร’ เป็นความรู้สึกที่ AI ไม่รู้ ต้องบอกเป็นกติกาและตัวเลขที่ชัด"],
+    ["ทำเกมแนวเดียวกับเกมดังที่คนชอบเล่นกันเยอะ ๆ ให้เหมือนที่สุด และให้สนุกเท่ากันทุกด่าน",0,"กว้างและกำกวม ไม่บอกกติกา ตัวเลข หรือรูปแบบไฟล์ AI ต้องเดาเองจึงไม่ตรงใจ"],
+    ["ช่วยทำเกมให้เสร็จทั้งหมดเลย ไม่ต้องถามอะไรฉัน ทำเองให้ครบ",0,"ถ้าไม่บอกรายละเอียด AI ต้องเดาทุกอย่าง ผลคือได้เกมที่ไม่ใช่ของเรา"],
+    ["เขียนโค้ดเกมให้ยาว ๆ และละเอียด ๆ มากที่สุดเท่าที่ทำได้",0,"ความยาวไม่ได้ทำให้เกมตรงใจ สิ่งที่ต้องบอกคือแนวเกม กติกา และตัวเลข"]],
+ e:"พรอมต์ที่ดีบอกแนวเกม กติกา ตัวเลข และรูปแบบไฟล์ที่ต้องการ"},
+{t:"tools",k:"s",q:"ข้อไหนเรียงขั้นตอนตั้งแต่ได้โค้ดจนเล่นเกมได้ ถูกต้อง?",
+ o:[["ขอ Claude แพ็ก ZIP → ดาวน์โหลด → แตก ZIP เป็นโฟลเดอร์ → ดับเบิลคลิก index.html",1,""],
+    ["ดาวน์โหลด → ดับเบิลคลิก index.html จากในไฟล์ ZIP ทันที → ค่อยแตก ZIP ทีหลังก็ได้",0,"ต้องแตก ZIP ก่อน ถ้าเปิดทั้งที่ยังอยู่ใน ZIP ไฟล์อื่นของเกมอาจหาไม่เจอ"],
+    ["แตก ZIP → ขอให้ Claude แพ็ก ZIP → ดาวน์โหลด → เปิด index.html",0,"ต้องมีไฟล์ ZIP ก่อนจึงจะแตกได้ ลำดับนี้กลับด้าน"],
+    ["ดาวน์โหลด → เปลี่ยนนามสกุลเป็น .exe → เปิด index.html",0,"ไม่ต้องเปลี่ยนนามสกุล ZIP ให้เป็น .exe ที่ต้องทำคือแตก ZIP เป็นโฟลเดอร์"],
+    ["เปิด index.html ก่อน → ค่อยขอให้ Claude เขียนเกม → ดาวน์โหลด",0,"ยังไม่มีเกมก็ยังไม่มีไฟล์ให้เปิด ต้องขอให้ Claude เขียนและแพ็กก่อน"]],
+ e:"ขอ ZIP → ดาวน์โหลด → แตก ZIP → เปิด index.html"},
+{t:"tools",k:"m",q:"เลือก ‘ทุกข้อ’ ที่เป็นเรื่องจริงเกี่ยวกับ Google Flow ตามหน้านี้",
+ o:[["ใช้โมเดลวิดีโอ Veo สร้างคลิปจากคำอธิบาย",1,""],
+    ["เก็บ ‘ส่วนผสม’ (ingredients) เช่นตัวละครไว้ใช้ซ้ำ เพื่อให้หน้าตาคงเดิมในหลายคลิป",1,""],
+    ["ตอนเปิดตัวเริ่มที่สหรัฐสำหรับสมาชิก AI Pro/Ultra จึงต้องเช็กว่าเราใช้ได้หรือไม่",1,""],
+    ["ใช้สร้างแมพ Roblox ได้โดยตรง",0,"Flow ทำวิดีโอ ไม่ได้สร้างแมพ Roblox"],
+    ["ใช้ฟรีไม่จำกัดในทุกประเทศตั้งแต่วันแรก",0,"ตอนเปิดตัวเป็นสมาชิกแพ็กเกจเฉพาะและเริ่มที่สหรัฐก่อน จึงต้องเช็กเงื่อนไขของเรา"]],
+ e:"Flow = เครื่องมือทำวิดีโอ ใช้ Veo, Imagen และ Gemini ช่วยกัน"},
+{t:"tools",k:"m",q:"เปิดเกมแล้วเจอบั๊ก เลือก ‘ทุกข้อ’ ที่เป็นวิธีจัดการที่เหมาะสม",
+ o:[["บอก Claude ให้ชัดว่าเจออะไร เกิดตอนไหน",1,""],
+    ["ถ้าพอเข้าใจโค้ดแล้ว ลองดูว่าผิดตรงส่วนไหน เพื่อบอกให้ตรงจุด",1,""],
+    ["ใช้พื้นฐานเรื่องตัวแปร if และ loop ช่วยคิดว่าเกมน่าจะทำงานผิดตรงไหน",1,""],
+    ["สั่งซ้ำ ๆ ว่า ‘เกมพัง แก้ให้หน่อย’ จนกว่าจะหาย",0,"คำสั่งกำกวมทำให้ AI เดา เปลืองโควตาและอาจไม่ได้แก้ตรงจุด"],
+    ["ลบโปรเจกต์ทั้งหมดแล้วสั่งสร้างใหม่ทุกครั้งที่เจอบั๊ก",0,"เปลืองโควตามาก และบั๊กอาจกลับมาอีกถ้าเราไม่เข้าใจว่ามันเกิดจากอะไร"]],
+ e:"บอกอาการให้ชัด และเรียนพื้นฐานไว้เพื่อให้แก้ได้ตรงจุด"},
+/* ---- เรียนก่อนทำ ---- */
+{t:"learn",k:"s",q:"‘if’ ในโค้ดคืออะไร?",
+ o:[["‘ถ้า…ก็…’ ตรวจเงื่อนไขก่อนแล้วค่อยทำ เช่น ถ้าเลือดบอสหมด ก็ขึ้นว่าชนะ",1,""],
+    ["การเล่นซ้ำ ๆ ไปเรื่อย ๆ จนกว่าจะมีเงื่อนไขให้หยุดทำงาน ตามที่เรากำหนดไว้",0,"นั่นคือ loop (วนซ้ำ) ไม่ใช่ if ส่วน if คือ ‘ถ้า…ก็…’ ตรวจเงื่อนไขแล้วค่อยทำ"],
+    ["กล่องที่ตั้งชื่อไว้เก็บค่าต่าง ๆ ของเกม เช่น เลือดบอส = 500 และเลือดผู้เล่น",0,"นั่นคือตัวแปร (variable) ส่วน if คือการตรวจเงื่อนไข ‘ถ้า…ก็…’"],
+    ["ชุดคำสั่งที่ตั้งชื่อไว้ เรียกใช้ซ้ำได้ในหลายที่ เช่น ‘โจมตี’ หรือ ‘รักษา’",0,"นั่นคือฟังก์ชัน (function) ส่วน if คือ ‘ถ้า…ก็…’"],
+    ["ข้อผิดพลาดที่ทำให้เกมทำงานผิด",0,"นั่นคือบั๊ก (bug) ส่วน if คือ ‘ถ้า…ก็…’ ตรวจเงื่อนไขแล้วค่อยทำ"]],
+ e:"if = ‘ถ้า…ก็…’ ตรวจเงื่อนไขก่อนทำ"},
+{t:"learn",k:"s",q:"‘ผลัดกันตีไปเรื่อย ๆ จนกว่าใครจะล้ม’ ส่วนที่เป็น ‘การทำซ้ำ’ ใช้แนวคิดโค้ดข้อไหน?",
+ o:[["loop (วนซ้ำ)",1,""],
+    ["ตัวแปร (variable)",0,"ตัวแปรใช้เก็บค่า เช่น เลือด เกมนี้ใช้ตัวแปรเก็บเลือดด้วย แต่ส่วน ‘ทำซ้ำ’ คือ loop"],
+    ["if (เงื่อนไข)",0,"if ใช้ตรวจว่าใครล้มหรือยัง แต่ตัวที่ทำให้ ‘วนซ้ำ’ คือ loop"],
+    ["ฟังก์ชัน (function)",0,"ฟังก์ชันใช้ห่อชุดคำสั่ง เช่น ‘โจมตี’ ให้เรียกใช้สะดวก แต่ไม่ใช่ตัวทำให้ทำซ้ำเอง"],
+    ["ZIP",0,"ZIP คือไฟล์ที่บีบหลายไฟล์ไว้รวมกัน ไม่เกี่ยวกับการทำซ้ำในโค้ด"]],
+ e:"loop = ทำซ้ำ · if = ตรวจเงื่อนไข · ตัวแปร = เก็บค่า · ฟังก์ชัน = ชุดคำสั่งตั้งชื่อไว้"},
+{t:"learn",k:"s",q:"โค้ด: bossHP = 500 / damage = 30 / bossHP = bossHP - damage ถ้ารันบรรทัดสุดท้ายหนึ่งครั้ง bossHP จะเป็นเท่าไร?",
+ o:[["470",1,""],
+    ["530",0,"เครื่องหมาย - คือลบ ไม่ใช่บวก 500 − 30 = 470"],
+    ["500",0,"ค่า bossHP ถูกอัปเดตแล้ว เมื่อรันบรรทัดนี้ bossHP จะเปลี่ยนเป็น 500 − 30 = 470"],
+    ["30",0,"30 คือค่า damage ไม่ใช่เลือดบอสที่เหลือ เลือดที่เหลือคือ 500 − 30 = 470"],
+    ["15000",0,"นั่นคือการคูณ (500 × 30) แต่โค้ดใช้เครื่องหมายลบ จึงได้ 470"]],
+ e:"bossHP − damage = 500 − 30 = 470"},
+{t:"learn",k:"m",q:"เลือก ‘ทุกข้อ’ ที่จับคู่ศัพท์กับความหมายได้ถูกต้อง",
+ o:[["ตัวแปร → กล่องที่ตั้งชื่อไว้เก็บค่า",1,""],
+    ["บั๊ก → ข้อผิดพลาดในเกมหรือโปรแกรม",1,""],
+    ["ZIP → ไฟล์ที่บีบหลายไฟล์รวมกัน ต้องแตกก่อนใช้",1,""],
+    ["Asset → ข้อผิดพลาดที่ทำให้เกมค้าง",0,"Asset คือของประกอบเกม เช่น ภาพ เสียง โมเดล ส่วนข้อผิดพลาดคือบั๊ก"],
+    ["Luau → ชื่อเพลงที่ Gemini สร้างให้",0,"Luau คือภาษาเขียนโค้ดที่ Roblox ใช้"]],
+ e:"ศัพท์พื้นฐานที่จะเจอบ่อย ควรจำให้แม่น"},
+{t:"learn",k:"m",q:"เลือก ‘ทุกข้อ’ ที่เป็นเหตุผลที่หน้านี้บอกว่าต้องเรียนก่อนลงมือ",
+ o:[["AI เขียนผิดได้และมั่นใจ ถ้าอ่านโค้ดไม่ออกก็บอกไม่ถูกว่าผิดตรงไหน",1,""],
+    ["คำสั่งที่ดีมาจากความเข้าใจว่าเกมประกอบจากอะไร",1,""],
+    ["ถ้าทุกคนสั่ง AI เหมือนกันเกมก็เหมือนกัน ความเป็นตัวเรามาจากการตัดสินใจของเรา",1,""],
+    ["เพราะ AI จะไม่ยอมเขียนโค้ดให้ ถ้าผู้ใช้ยังไม่ได้เรียน",0,"AI เขียนให้ได้ แต่ถ้าเราไม่เข้าใจก็ตรวจและแก้ต่อไม่ได้"],
+    ["เพราะเรียนแล้วจะไม่ต้องใช้ AI อีกเลย",0,"ไม่ใช่เป้าหมาย เรียนเพื่อใช้ AI ให้เก่งขึ้นและควบคุมมันได้"]],
+ e:"เรียนแค่ ‘พอเข้าใจ’ ก็เปลี่ยนจากคนที่ถูก AI พาไป เป็นคนที่ควบคุม AI ได้"},
+/* ---- 2 เส้นทาง ---- */
+{t:"paths",k:"s",q:"เพื่อนบอกว่า ‘ทำเกมทั้งเกมใหญ่เกินไป ไม่รู้จะเริ่มตรงไหน’ แนวทางที่หน้านี้แนะนำคืออะไร?",
+ o:[["แบ่งเป็นขั้นเล็ก ๆ ขั้นละราว 10 นาที เช่นวันแรกแค่ติดตั้งโปรแกรมแล้วหยุด",1,""],
+    ["รอจนเรียนรู้ทุกอย่างให้จบก่อน แล้วค่อยเริ่มลงมือทำพร้อมกันทีเดียวในครั้งเดียว",0,"ยิ่งรอยิ่งไม่กล้าเริ่ม และจะไม่ได้ฝึกจริง วิธีที่ได้ผลคือเริ่มจากขั้นเล็กที่สุด"],
+    ["ให้ AI ทำทั้งเกมให้เสร็จ แล้วเราไม่ต้องดูรายละเอียดเลย",0,"เกมจะไม่ใช่ของเรา และแก้บั๊กไม่ได้ ผู้สร้างต้องเข้าใจและตัดสินใจเอง"],
+    ["เริ่มจากส่วนที่ยากที่สุดก่อน แล้วค่อยทำส่วนง่าย จะได้จบเร็ว ๆ ไม่ค้างคา",0,"เริ่มจากส่วนยากจะยิ่งท้อ ควรเริ่มจากก้าวเล็กจนไม่มีข้ออ้าง"],
+    ["รอให้มีแรงบันดาลใจก่อนแล้วค่อยเริ่ม",0,"แรงบันดาลใจมักมาหลังจากลงมือทำ ไม่ใช่ก่อน ให้เริ่มที่ 10 นาทีแรก"]],
+ e:"ก้าวเล็ก ๆ ช่วยให้เริ่มได้จริง และใครเริ่มก่อนก็ได้เปรียบ"},
+{t:"paths",k:"m",q:"คนที่ยังไม่มีคอมพิวเตอร์ ระหว่างรอ เลือก ‘ทุกข้อ’ ที่ทำได้จริงและมีประโยชน์",
+ o:[["ออกแบบเอกสารตัวละคร (หน้าตรง ข้าง หลัง และอารมณ์ต่าง ๆ)",1,""],
+    ["เขียนไอเดียเกมสั้น ๆ 1 หน้า ว่าใครสู้กับใครเพราะอะไร",1,""],
+    ["ร่างหน้าจอเกม (ปุ่ม แถบเลือด เมนู) บนกระดาษ",1,""],
+    ["ติดตั้ง Roblox Studio บนมือถือทันที",0,"ตามที่ทราบ Roblox Studio ใช้บนคอมพิวเตอร์ (Windows/Mac) ไม่ใช่มือถือ"],
+    ["ไม่ต้องทำอะไรเลยจนกว่าจะมีคอมพิวเตอร์",0,"การออกแบบและวางแผนทำได้ก่อนเสมอ และช่วยให้ลงมือเร็วเมื่อมีคอม"]],
+ e:"งานออกแบบและวางแผนทำได้ก่อนทั้งหมด"},
+{t:"paths",k:"s",q:"คนที่ไม่เก่งภาษาอังกฤษ ควรรับมืออย่างไรตามหน้านี้?",
+ o:[["ใช้เอกสารภาษาไทยของ Roblox ให้ AI ช่วยแปลศัพท์ และเริ่มจากศัพท์ราว 30 คำ",1,""],
+    ["ต้องเรียนภาษาอังกฤษให้เก่งก่อน จึงจะเริ่มทำเกมได้ ไม่อย่างนั้นไม่ควรเริ่มเลย",0,"ไม่จำเป็น รู้ศัพท์ที่ใช้บ่อยประมาณ 30 คำและมีเครื่องมือช่วยแปลก็เริ่มได้"],
+    ["ข้ามทุกอย่างที่เป็นภาษาอังกฤษไป แล้วทำเกมจากความรู้สึกของตัวเองเป็นหลัก",0,"ศัพท์สำคัญหลายคำจำเป็น (เช่น Part, Properties) ควรเรียนรู้ไว้พร้อมความหมายภาษาไทย"],
+    ["ใช้เฉพาะคลิปที่ไม่มีคำศัพท์ภาษาอังกฤษปนเลย",0,"แทบไม่มีคลิปแบบนั้น ให้ดูคลิปปกติแล้วใช้เครื่องมือช่วยแปลศัพท์แทน"],
+    ["ท่องศัพท์จากพจนานุกรมให้หมดก่อนลงมือ",0,"มากเกินจำเป็น เรียนเฉพาะศัพท์ที่เจอบ่อยก็พอ"]],
+ e:"ภาษาอังกฤษไม่ใช่กำแพง ใช้ของช่วยแปลและเรียนศัพท์ที่จำเป็นเท่านั้น"},
+/* ---- Roblox Studio ---- */
+{t:"roblox",k:"s",q:"อยากเปลี่ยนสีและวัสดุของบล็อกที่เลือกอยู่ ต้องดูที่หน้าต่างไหนใน Roblox Studio?",
+ o:[["Properties",1,""],
+    ["Explorer",0,"Explorer คือรายการของทุกชิ้นในโลก ใช้เลือกวัตถุ ส่วนการปรับสีและวัสดุทำที่ Properties"],
+    ["Viewport",0,"Viewport คือฉากที่เราปั้นและมองดู ไม่ใช่ที่ปรับค่าสีหรือวัสดุ"],
+    ["แถบเครื่องมือด้านบน (ย้าย ย่อขยาย หมุน)",0,"แถบนี้ใช้ย้าย ย่อขยาย และหมุนวัตถุ ส่วนสีและวัสดุปรับที่ Properties"],
+    ["Luau",0,"Luau คือภาษาเขียนโค้ดของ Roblox ไม่ใช่หน้าต่างปรับสี"]],
+ e:"Properties = ปรับสี ขนาด และวัสดุของวัตถุที่เลือก"},
+{t:"roblox",k:"m",q:"เลือก ‘ทุกข้อ’ ที่จับคู่ส่วนของ Studio กับหน้าที่ได้ถูกต้อง",
+ o:[["Explorer → รายการของทุกชิ้นในโลก",1,""],
+    ["Viewport → ฉากที่เรากำลังปั้น",1,""],
+    ["Properties → ปรับสี ขนาด วัสดุ",1,""],
+    ["Explorer → ปรับสีของวัตถุ",0,"Explorer เป็นรายการให้เลือกวัตถุ การปรับสีทำที่ Properties"],
+    ["Viewport → รายการโค้ดทั้งหมดของเกม",0,"Viewport คือฉากที่เรากำลังปั้นและมองดู ไม่ใช่รายการโค้ด"]],
+ e:"Explorer (รายการ) · Viewport (ฉาก) · Properties (ปรับค่า)"},
+{t:"roblox",k:"s",q:"ข้อไหนเรียงวงรอบของเกมเทิร์นเบสได้ถูกต้อง?",
+ o:[["ใครเล่นตานี้ → เลือกคำสั่ง → คำนวณผล → เช็กว่าจบหรือยัง → ตาถัดไป (วนซ้ำ)",1,""],
+    ["เลือกคำสั่ง → ตาถัดไป → คำนวณผล → ใครเล่นตานี้ → เช็กว่าจบหรือยัง",0,"ผิดลำดับ ต้องคำนวณผลก่อนข้ามไปตาถัดไป และต้องรู้ก่อนว่าใครเล่นตานี้"],
+    ["คำนวณผล → จบเกม → เลือกคำสั่ง → ใครเล่นตานี้ → ตาถัดไป",0,"ยังไม่ได้เลือกคำสั่งจะคำนวณผลไม่ได้ และต้องเช็กว่าจบเกมหลังคำนวณผลแล้ว"],
+    ["จบเกม → ใครเล่นตานี้ → ตาถัดไป → คำนวณผล → เลือกคำสั่ง",0,"เกมจะจบได้เมื่อมีฝ่ายล้ม ซึ่งรู้หลังคำนวณผล ไม่ใช่จุดเริ่มของรอบ"],
+    ["เลือกคำสั่ง → จบเกม → คำนวณผล → ตาถัดไป",0,"ต้องคำนวณผลก่อนจึงจะรู้ว่าเกมจบหรือยัง"]],
+ e:"วนซ้ำจนกว่าฝ่ายใดฝ่ายหนึ่งจะล้ม ตัวเลขทุกจุดเราเป็นคนกำหนด"},
+{t:"roblox",k:"s",q:"ข้อไหนอธิบายเรื่องการสร้างโมเดลใน Roblox Studio ได้ตรงกับหน้านี้ที่สุด?",
+ o:[["ประกอบเป็นโมเดลด้วยมือจาก Part พื้นฐาน ยิ่งทำเองยิ่งเป็นตัวตนของเรา AI ช่วยแค่ไอเดียและภาพอ้างอิง",1,""],
+    ["ให้ AI สร้างโมเดลทั้งหมดแล้วนำมาวางในแมพเลย เพราะเร็วกว่าและไม่ต้องเรียนรู้เอง ไม่ต้องแก้อะไร",0,"หน้านี้เน้นว่าโมเดลควรปั้นด้วยมือเรา เพื่อให้เป็นตัวตนของเกม และเพื่อให้เราเข้าใจและแก้ไขเองได้"],
+    ["ห้ามใช้ภาพอ้างอิงเด็ดขาด เพราะจะทำให้ผิดกติกา",0,"ใช้ภาพอ้างอิงได้ และเป็นหนึ่งในสิ่งที่ AI ช่วยได้"],
+    ["ต้องซื้อโมเดลสำเร็จรูปจากร้านค้าเท่านั้น เพราะสร้างเองจากศูนย์ไม่ได้ใน Roblox",0,"สร้างเองได้ เริ่มจาก Part พื้นฐาน"],
+    ["Part คือชื่อไฟล์เพลงที่ใช้เป็นเสียงประกอบฉาก",0,"Part คือชิ้นพื้นฐานในการสร้างโมเดล เช่น บล็อก ทรงกลม"]],
+ e:"Part → ประกอบเป็นโมเดล → จัดฉาก ทุกขั้นเรามีส่วนตัดสินใจ"},
+/* ---- ไม่ใช่แค่เทิร์น ---- */
+{t:"genres",k:"s",q:"ในเกมสยองขวัญ สิ่งไหนที่ผู้สร้างต้องเป็นคนเลือกเอง?",
+ o:[["ผีโผล่เมื่อไร อยู่ตรงไหน และเงียบนานแค่ไหน แล้วลองเล่นเพื่อปรับ",1,""],
+    ["ไม่มีอะไรต้องเลือก เพราะ AI รู้สูตรความกลัวที่ใช้ได้กับทุกคนอยู่แล้ว",0,"ไม่มีสูตรตายตัว ความกลัวของแต่ละเกมต้องลองเล่นแล้วปรับเอง"],
+    ["เลือกเฉพาะสีของตัวหนังสือในเมนูเท่านั้น",0,"นั่นเป็นเรื่องเล็ก จังหวะของความกลัวต่างหากที่ต้องตัดสินใจ"],
+    ["ให้คนเล่นเลือกเองทั้งหมดว่าผีจะโผล่เมื่อไร",0,"จังหวะนี้ผู้สร้างต้องออกแบบ ไม่ใช่ให้คนเล่นเลือก"],
+    ["เลือกจากค่าเริ่มต้นของโปรแกรม แล้วไม่ต้องทดสอบ",0,"ต้องทดสอบเสมอ เพราะความกลัวเป็นความรู้สึกที่ต้องลองเล่นถึงจะรู้"]],
+ e:"จังหวะและความเงียบของความกลัวไม่มีสูตรตายตัว ต้องลองเล่นแล้วปรับ"},
+{t:"genres",k:"m",q:"ในเกมจังหวะ เลือก ‘ทุกข้อ’ ที่เป็นสิ่งที่ผู้สร้างต้องตัดสินใจเอง",
+ o:[["ช่วงเวลาที่นับว่ากดตรง (เช่น Perfect/Good)",1,""],
+    ["ความเร็วของโน้ตที่ไหลลงมา",1,""],
+    ["การชดเชยความหน่วงของหูฟังหรืออุปกรณ์ ซึ่งผู้เล่นรู้สึกได้",1,""],
+    ["ตัวเลขทั้งหมดต้องใช้ค่ามาตรฐานจาก AI เท่านั้น ห้ามปรับ",0,"ไม่มีค่ามาตรฐานที่ใช้ได้กับทุกเกม เราต้องเลือกให้เหมาะกับเกมและคนเล่น"],
+    ["ผู้เล่นไม่มีทางรู้สึกถึงความต่างของตัวเลขเหล่านี้",0,"ผู้เล่นรู้สึกได้ชัดเจน แม้ต่างกันเพียงเสี้ยววินาที"]],
+ e:"ตัวเลขในเกมจังหวะเล็กน้อยแค่ไหน ผู้เล่นก็รู้สึกได้ และเราเป็นคนเลือก"}
+];
+var TOPN={rule:['กฎข้อแรก','#rule'],tools:['4 เครื่องมือ','#tools'],learn:['เรียนก่อนทำ','#learn'],paths:['2 เส้นทาง','#paths'],roblox:['Roblox Studio','#roblox'],genres:['ไม่ใช่แค่เทิร์น','#genres']};
+var PASS=15,ex=document.getElementById('exbox');
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function exIntro(){ex.innerHTML='';var b=null;try{b=localStorage.getItem('ql_best')}catch(e){}
+  ex.appendChild(mk('p','','ทั้งหมด '+QZ.length+' ข้อ ผ่านเมื่อตอบถูก ‘ตั้งแต่ครั้งแรก’ ให้ได้ '+PASS+' ข้อขึ้นไป'));
+  var ul=mk('ul','exm');['มีทั้งข้อเลือกคำตอบเดียว และข้อที่ต้องเลือกให้ครบทุกข้อที่ถูก','ถ้าตอบผิด จะบอกเหตุผลว่าทำไมข้อนั้นไม่ใช่ แล้วลองตอบใหม่ได้','คะแนนนับเฉพาะครั้งแรกที่ตอบ การลองใหม่ไว้เรียนรู้ ไม่ได้คะแนน','สอบซ้ำได้ ข้อและตัวเลือกสลับใหม่ทุกครั้ง'].forEach(function(t){ul.appendChild(mk('li','',t))});ex.appendChild(ul);
+  if(b!==null)ex.appendChild(mk('p','sm mute','คะแนนดีที่สุดของคุณในเครื่องนี้: '+b+' / '+QZ.length));
+  var s=mk('button','btn exbtn','เริ่มสอบ');s.onclick=exRun;ex.appendChild(s)}
+function exRun(){var qs=shuf(QZ),i=0,first=0,missQ=[],byT={};
+  QZ.forEach(function(q){byT[q.t]=byT[q.t]||[0,0];byT[q.t][1]++});
+  function ask(){ex.innerHTML='';var q=qs[i],multi=q.k==='m',tries=0,done=false,locked=0,right=q.o.filter(function(o){return o[1]}).length;
+    var bar=mk('div','exp');bar.appendChild(mk('span','','ข้อ '+(i+1)+' / '+qs.length));bar.appendChild(mk('span','','ถูกตั้งแต่ครั้งแรก '+first));ex.appendChild(bar);
+    var pr=mk('div','prog'),pi=document.createElement('i');pi.style.width=(i/qs.length*100)+'%';pr.appendChild(pi);ex.appendChild(pr);
+    ex.appendChild(mk('div','exq',q.q));
+    if(multi)ex.appendChild(mk('div','sm mute','ข้อนี้เลือกได้หลายข้อ: เลือกให้ครบทุกข้อที่ถูก แล้วกด ‘ตรวจคำตอบ’ (มีมากกว่า 1 ข้อที่ถูก)'));
+    var box=mk('div','q'),fb=mk('div','fb'),btns=[];
+    function fail(){tries++;if(tries===1){missQ.push(q)}}
+    function finish(msg){done=true;if(tries===0){first++;byT[q.t][0]++}fb.textContent=msg+' '+q.e;if(chk)chk.remove();if(rv)rv.remove();var n=mk('button','btn exbtn',i+1<qs.length?'ข้อต่อไป ▶':'ดูผลสอบ');n.onclick=function(){i++;i<qs.length?ask():fin()};ex.appendChild(n);n.focus()}
+    function why(b,t){var w=mk('div','wy','เหตุผล: '+t);b.parentNode.insertBefore(w,b.nextSibling)}
+    var chk=null,rv=null;
+    shuf(q.o).forEach(function(o){var b=mk('button','',o[0]);b._o=o;btns.push(b);
+      b.onclick=function(){if(done||b.disabled)return;
+        if(!multi){if(o[1]){b.classList.add('ok');finish(tries===0?'✅ ถูกต้อง!':'✅ ถูกแล้ว (ข้อนี้ไม่ได้คะแนน เพราะตอบผิดในครั้งแรก)');return}
+          b.classList.add('no');b.disabled=true;why(b,o[2]);fail();fb.textContent='❌ ยังไม่ใช่ ลองเลือกข้ออื่นได้เลย';return}
+        b.classList.toggle('sel');if(chk)chk.disabled=!btns.some(function(x){return x.classList.contains('sel')})};
+      box.appendChild(b)});
+    box.appendChild(fb);ex.appendChild(box);
+    if(multi){chk=mk('button','btn exbtn','ตรวจคำตอบ');chk.disabled=true;
+      chk.onclick=function(){var sel=btns.filter(function(x){return x.classList.contains('sel')&&!x.disabled}),wrong=0,ok=0;
+        sel.forEach(function(b){b.classList.remove('sel');b.disabled=true;if(b._o[1]){b.classList.add('ok');ok++;locked++}else{b.classList.add('no');wrong++;why(b,b._o[2])}});
+        if(!wrong&&locked===right){finish(tries===0?'✅ ถูกครบทุกข้อ!':'✅ ครบแล้ว (ข้อนี้ไม่ได้คะแนน เพราะรอบแรกยังไม่ถูกต้อง)');return}
+        fail();var left=right-locked;
+        fb.textContent='❌ ยังไม่ถูกต้อง: ถูก '+ok+' ข้อ ผิด '+wrong+' ข้อ'+(left>0?' และยังขาดข้อที่ถูกอีก '+left+' ข้อ':'')+' ลองเลือกข้อที่เหลือใหม่ได้';chk.disabled=true;
+        if(tries>=2&&!rv){rv=mk('button','btn alt exbtn','ดูเฉลย');rv.style.marginLeft='8px';rv.onclick=function(){btns.forEach(function(b){if(b._o[1]&&!b.disabled){b.classList.add('ok');b.disabled=true}});finish('เฉลย (ไม่ได้คะแนน)')};ex.appendChild(rv)}};
+      ex.appendChild(chk)}
+    if(i>0)ex.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+  function fin(){ex.innerHTML='';var ok=first>=PASS;if(ok)unlockLab();try{var b=+localStorage.getItem('ql_best');if(!b||first>b)localStorage.setItem('ql_best',String(first))}catch(e){}
+    ex.appendChild(mk('div','exres '+(ok?'p':'f'),first+' / '+qs.length));
+    ex.appendChild(mk('p','sm mute','จำนวนข้อที่ตอบถูกตั้งแต่ครั้งแรก (ต้องได้ '+PASS+' ข้อ)'));
+    ex.appendChild(mk('h3','',ok?'🎉 ผ่านแล้ว! เก่งมาก':'ยังไม่ผ่านรอบนี้ ไม่เป็นไร ลองทบทวนแล้วสอบใหม่'));
+    ex.appendChild(mk('p','mute',ok?'คุณเข้าใจสิ่งที่เราสอนได้ดี ขั้นต่อไปคือลงมือทำเกมของตัวเอง ทีละก้าวเล็ก ๆ':'เหตุผลที่แสดงในแต่ละข้อที่ผิด คือสิ่งที่ควรจำ ลองกลับไปอ่านหัวข้อด้านล่างอีกรอบ แล้วกลับมาสอบใหม่ ข้อและตัวเลือกจะสลับลำดับให้'));
+    var ul=mk('ul','exm'),any=false;Object.keys(byT).forEach(function(k){var v=byT[k];if(v[0]<v[1]){any=true;var li=document.createElement('li'),a=document.createElement('a');a.href=TOPN[k][1];a.textContent=TOPN[k][0];li.appendChild(a);li.appendChild(document.createTextNode(' (ถูกตั้งแต่ครั้งแรก '+v[0]+' จาก '+v[1]+' ข้อ)'));ul.appendChild(li)}});
+    if(any){ex.appendChild(mk('p','sm','หัวข้อที่ควรทบทวน:'));ex.appendChild(ul)}
+    if(ok){var al=document.createElement('a');al.className='btn exbtn';al.href='#lab';al.textContent='ไปที่แบบฝึกลงมือทำ ▼';al.style.marginRight='8px';ex.appendChild(al)}
+    var r=mk('button','btn exbtn','สอบใหม่');r.onclick=exRun;ex.appendChild(r)}
+  ask()}
+
+/* ---------- lab (unlock after pass) ---------- */
+var LABTPL="GAME DEVELOPMENT CHALLENGE — GAME CONCEPT PROMPT\n\nคุณคือ AI ผู้ช่วยด้านการออกแบบเกม (Game Design Assistant) มีหน้าที่ช่วยฉันพัฒนาแนวคิดเกมตามข้อมูลที่ฉันกำหนด\n\n1. ข้อมูลพื้นฐานของเกม\n\n- ชื่อเกม: ???\n- จำนวนยูนิตของผู้เล่น: ???\n- จำนวนบอสทั้งหมด: ???\n- ค่า HP ของยูนิตผู้เล่น: ???\n- ค่า HP ของบอส: ???\n- ค่า Damage ของยูนิตผู้เล่น: ???\n- ค่า Damage ของบอส: ???\n- จำนวนด่าน: อย่างน้อย 3 ด่าน\n- รูปแบบภาพ: Pixel Art 2D\n- รูปแบบหน้าจอ: แนวตั้ง (Portrait)\n- รูปแบบการต่อสู้: Turn-Based (เกมต่อสู้แบบผลัดกันเล่น)\n- เกมเป็นเกมแนว: ตั้งหรือแนวนอน ???\n\n2. ข้อกำหนดของเกม\n\n1. เกมต้องเป็นรูปแบบ Turn-Based เท่านั้น\n2. เกมต้องเป็นรูปแบบ Pixel Art 2D\n3. ต้องมีด่านให้เล่นอย่างน้อย 3 ด่าน\n4. ต้องมีระบบ HP และ Damage ตามค่าที่ฉันกำหนด\n5. ต้องมีระบบต่อสู้แบบผลัดกันเล่น โดยผู้เล่นและศัตรูดำเนินการตามลำดับเทิร์น\n6. ต้องมีเงื่อนไขการชนะและแพ้ที่ชัดเจน\n7. รูปแบบการเล่นต้องสามารถทำเป็นเกมต้นแบบที่เล่นได้จริง\n\n3. หน้าที่ของ AI\n\n- ช่วยวิเคราะห์ข้อมูลที่ฉันกรอก\n- ช่วยเสนอแนวคิดและรายละเอียดที่สอดคล้องกับแนวเกม\n- ช่วยตรวจสอบว่าระบบต่าง ๆ มีความเหมาะสมและเข้ากันได้หรือไม่\n- หากพบข้อมูลที่ขัดแย้งกัน ให้แจ้งและถามฉันก่อนแก้ไข\n- ห้ามเปลี่ยนค่าหรือรายละเอียดที่ฉันกำหนดเองโดยไม่ได้รับอนุญาต\n\n4. ขั้นตอนก่อนเริ่มพัฒนา\n\nสำคัญ: พรอมต์นี้มีจุดประสงค์เพื่อสร้างและกำหนดแนวเกมที่ฉันต้องการเท่านั้น ยังไม่ใช่คำสั่งให้เริ่มเขียนโค้ดหรือสร้างเกมจริง\n\nก่อนดำเนินการต่อ ให้ถามคำถามฉันทั้งหมด 8 ข้อ เพื่อทำความเข้าใจแนวเกมให้ชัดเจนขึ้น\n\nคำถามควรครอบคลุมแนวคิด รูปแบบการเล่น ระบบต่อสู้ ตัวละคร ศัตรู ด่าน และรายละเอียดสำคัญอื่น ๆ ที่จำเป็นต่อการออกแบบเกม โดยต้องคำนึงถึงระบบ Turn-Based เป็นหลัก\n\nหลังจากฉันตอบครบทั้ง 8 ข้อแล้ว ให้สรุปแนวคิดเกมทั้งหมดเป็นเอกสารที่ชัดเจนและเป็นระเบียบ โดยยึดข้อมูลที่ฉันให้เป็นหลัก\n\nห้ามเริ่มเขียนโค้ดหรือสร้างเกมในขั้นตอนนี้\n\n5. เป้าหมายสุดท้าย\n\nสร้างเอกสารแนวคิดเกมที่สมบูรณ์พอสำหรับนำไปใช้เป็นพรอมต์สั่งงาน AI อีกตัวหนึ่ง เพื่อเริ่มกระบวนการพัฒนาเกมในขั้นตอนถัดไป\n\nจำไว้ว่า ฉันเป็นผู้กำหนดแนวคิดและตัดสินใจขั้นสุดท้าย ส่วนคุณเป็น AI ผู้ช่วยที่คอยให้คำแนะนำและช่วยจัดระบบความคิดเท่านั้น";
+var LABF=[['- ชื่อเกม: ','name'],['- จำนวนยูนิตของผู้เล่น: ','units'],['- จำนวนบอสทั้งหมด: ','bosses'],['- ค่า HP ของยูนิตผู้เล่น: ','uhp'],['- ค่า HP ของบอส: ','bhp'],['- ค่า Damage ของยูนิตผู้เล่น: ','udm'],['- ค่า Damage ของบอส: ','bdm'],['- เกมเป็นเกมแนว: ตั้งหรือแนวนอน ','orient']];
+function labRender(){var v={};document.querySelectorAll('#labf [data-f]').forEach(function(i){v[i.getAttribute('data-f')]=i.value.trim()});
+  var out=LABTPL.split('\n').map(function(l){for(var k=0;k<LABF.length;k++){if(l.indexOf(LABF[k][0])===0)return LABF[k][0]+(v[LABF[k][1]]||'???')}return l}).join('\n');document.getElementById('labp').textContent=out}
+document.querySelectorAll('#labf [data-f]').forEach(function(i){i.addEventListener('input',labRender)});labRender();
+function unlockLab(){document.getElementById('lab').hidden=false;document.getElementById('navlab').hidden=false}
+try{if(+localStorage.getItem('ql_best')>=15)unlockLab()}catch(e){}
+exIntro();
+})();
+</script>
+
+</body></html>
